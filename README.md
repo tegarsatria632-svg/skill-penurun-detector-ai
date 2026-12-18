@@ -59,64 +59,177 @@ Cocok untuk penggunaan sehari-hari tanpa coding. Setelah disimpan sekali, Anda *
 
 ---
 
-### C. Gemini CLI, Claude Code, Cursor, & Codex (Otomatis via `npx skills`)
+### C. Instalasi via Terminal (Gemini CLI, Claude Code, Cursor, Codex, & Google Antigravity)
 
-Jika Anda memakai agent berbasis CLI/IDE yang mendukung standar Agent Skills:
+Bagian ini menjelaskan langkah instalasi lengkap dari awal di terminal (Windows PowerShell maupun macOS/Linux).
 
-```bash
-# 1. Pasang langsung dari GitHub
-npx skills add tegarsatria632-svg/skill-penurun-detector-ai
+#### Langkah 0: Cek Prasyarat di Terminal
 
-# 2. Memperbarui skill jika ada rilis baru
-npx skills update
-```
-
-Jika ingin memasang secara manual lewat `git clone`:
+Buka terminal (**PowerShell** di Windows, atau **Terminal** di macOS/Linux) lalu pastikan alat berikut sudah tersedia:
 
 ```bash
-# Contoh untuk Claude Code (proyek aktif)
-git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git .claude/skills/skill-penurun-detector-ai
+# Cek Git (wajib untuk metode git clone)
+git --version
 
-# Contoh untuk Cursor (proyek aktif)
-git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git .cursor/skills/skill-penurun-detector-ai
+# Cek Node.js & npx (wajib hanya untuk metode otomatis npx skills)
+node --version
+npx --version
+
+# Cek Python 3.10+ (wajib untuk menjalankan skrip Pass 3 scripts/guardrails.py)
+python --version
+# Di macOS/Linux, gunakan: python3 --version
 ```
 
 ---
 
-### D. Google Antigravity IDE
+#### Metode 1 (Paling Cepat): Install Otomatis dengan `npx skills`
 
-**Pasang per proyek (Workspace Skill, disarankan agar ikut tersimpan di proyek naskah Anda):**
+Mendukung **Gemini CLI, Claude Code, Cursor, Codex, Antigravity, Windsurf, Cline**, dan agen kompatibel Agent Skills lainnya.
 
-*Windows PowerShell:*
+1. **Masuk ke folder proyek naskah/kode Anda** (lewati langkah ini jika ingin memasang secara global untuk semua proyek):
+   ```powershell
+   # Contoh di Windows PowerShell
+   cd D:\folder-skripsi-anda
+   ```
+   ```bash
+   # Contoh di macOS / Linux
+   cd ~/folder-skripsi-anda
+   ```
+
+2. **Jalankan perintah instalasi skill:**
+   ```bash
+   npx skills add tegarsatria632-svg/skill-penurun-detector-ai
+   ```
+   *(Tambahkan `-g` di akhir perintah jika ingin langsung memasang ke level global untuk semua proyek: `npx skills add tegarsatria632-svg/skill-penurun-detector-ai -g`.)*
+
+3. **Ikuti pilihan interaktif di terminal:**
+   * Jika muncul pertanyaan `Ok to proceed? (y)`, ketik `y` lalu tekan `Enter`.
+   * Pilih AI/IDE target yang Anda pakai (misalnya **Gemini CLI**, **Claude Code**, **Cursor**, **Antigravity**, atau **Codex**) memakai tombol panah dan `Space`, lalu tekan `Enter`.
+   * Pilih cakupan instalasi: **Project** (hanya di folder saat ini) atau **Global** (aktif di semua folder).
+
+4. **Verifikasi skill sudah terdaftar:**
+   ```bash
+   npx skills list
+   ```
+   Pastikan nama **`skill-penurun-detector-ai`** muncul di daftar.
+
+5. **Mulai sesi chat baru** di AI/IDE Anda (skill baru dimuat saat sesi baru dimulai), lalu panggil dengan menempel naskah dan menuliskan: `"Gunakan skill-penurun-detector-ai untuk menyunting teks ini"`.
+
+6. **Perintah update dan hapus (jika suatu saat dibutuhkan):**
+   ```bash
+   # Memperbarui ke versi terbaru dari GitHub
+   npx skills update
+
+   # Menghapus skill
+   npx skills remove skill-penurun-detector-ai
+   ```
+
+---
+
+#### Metode 2: Install Manual via `git clone` (Tanpa Node.js / `npx`)
+
+Gunakan cara ini jika Anda tidak memasang Node.js atau ingin mengontrol lokasi foldernya sendiri.
+
+**1. Masuk ke folder proyek Anda terlebih dahulu (untuk instalasi per proyek):**
+```bash
+cd /path/ke/proyek-anda
+```
+
+**2. Pilih perintah sesuai AI / IDE yang Anda gunakan:**
+
+* **Google Antigravity IDE (Per Proyek -> `.agents/skills/`):**
+  ```powershell
+  # Windows PowerShell
+  New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git .agents\skills\skill-penurun-detector-ai
+  ```
+  ```bash
+  # macOS / Linux
+  mkdir -p .agents/skills
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git .agents/skills/skill-penurun-detector-ai
+  ```
+
+* **Google Antigravity IDE (Global -> berlaku di semua proyek):**
+  ```powershell
+  # Windows PowerShell
+  New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\skills" | Out-Null
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git "$env:USERPROFILE\.gemini\config\skills\skill-penurun-detector-ai"
+  ```
+  ```bash
+  # macOS / Linux
+  mkdir -p ~/.gemini/config/skills
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git ~/.gemini/config/skills/skill-penurun-detector-ai
+  ```
+
+* **Gemini CLI (Per Proyek `.gemini/skills/` atau Global `~/.gemini/skills/`):**
+  ```powershell
+  # Windows PowerShell (Global)
+  New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\skills" | Out-Null
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git "$env:USERPROFILE\.gemini\skills\skill-penurun-detector-ai"
+  ```
+  ```bash
+  # macOS / Linux (Global)
+  mkdir -p ~/.gemini/skills
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git ~/.gemini/skills/skill-penurun-detector-ai
+  ```
+
+* **Claude Code (Per Proyek `.claude/skills/` atau Global `~/.claude/skills/`):**
+  ```bash
+  # Per proyek
+  mkdir -p .claude/skills
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git .claude/skills/skill-penurun-detector-ai
+  ```
+
+* **Cursor (Per Proyek `.cursor/skills/`):**
+  ```bash
+  mkdir -p .cursor/skills
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git .cursor/skills/skill-penurun-detector-ai
+  ```
+
+* **Codex (Per Proyek `.agents/skills/` atau Global `~/.codex/skills/`):**
+  ```bash
+  mkdir -p ~/.codex/skills
+  git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git ~/.codex/skills/skill-penurun-detector-ai
+  ```
+
+**3. Verifikasi file & skrip sudah siap jalan:**
 ```powershell
-New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
-git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git .agents\skills\skill-penurun-detector-ai
+# Windows PowerShell (sesuaikan path jika dipasang global/folder lain)
+Test-Path .agents\skills\skill-penurun-detector-ai\SKILL.md
+python .agents\skills\skill-penurun-detector-ai\scripts\guardrails.py --help
 ```
-
-*macOS / Linux:*
 ```bash
-mkdir -p .agents/skills
-git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git .agents/skills/skill-penurun-detector-ai
+# macOS / Linux
+ls -l .agents/skills/skill-penurun-detector-ai/SKILL.md
+python3 .agents/skills/skill-penurun-detector-ai/scripts/guardrails.py --help
 ```
+Jika `SKILL.md` ditemukan (`True`) dan bantuan CLI `guardrails.py` tampil tanpa galat, instalasi berhasil.
 
-**Pasang global (aktif untuk semua proyek di komputer Anda):**
-
-*Windows PowerShell:*
-```powershell
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\skills" | Out-Null
-git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git "$env:USERPROFILE\.gemini\config\skills\skill-penurun-detector-ai"
-```
-
-*macOS / Linux:*
+**4. (Opsional) Pasang `python-docx` jika ingin fitur ekspor Word (`.docx`):**
 ```bash
-mkdir -p ~/.gemini/config/skills
-git clone https://github.com/tegarsatria632-svg/skill-penurun-detector-ai.git ~/.gemini/config/skills/skill-penurun-detector-ai
+pip install -r .agents/skills/skill-penurun-detector-ai/requirements.txt
 ```
 
-**Cara memperbarui di kemudian hari:**
+**5. Restart atau buka sesi chat baru di AI/IDE Anda** agar skill langsung terbaca.
+
+**6. Cara update & uninstall (untuk metode `git clone`):**
 ```bash
+# Update ke versi terbaru
 git -C .agents/skills/skill-penurun-detector-ai pull origin main
 ```
+```powershell
+# Uninstall (Windows PowerShell)
+Remove-Item -Recurse -Force .agents\skills\skill-penurun-detector-ai
+```
+```bash
+# Uninstall (macOS / Linux)
+rm -rf .agents/skills/skill-penurun-detector-ai
+```
+
+#### Troubleshooting Singkat di Terminal
+* **Skill belum terdeteksi oleh AI setelah install:** Tutup sesi chat lama dan buka **sesi percakapan baru** (atau *Reload Window* di IDE), karena daftar skill hanya dipindai saat sesi dimulai.
+* **`python` tidak dikenali di macOS/Linux:** Ganti `python` menjadi `python3` dan `pip` menjadi `pip3`.
+* **`npx` gagal karena Node.js belum terpasang:** Gunakan **Metode 2 (`git clone`)** yang tidak memerlukan Node.js sama sekali.
 
 ---
 

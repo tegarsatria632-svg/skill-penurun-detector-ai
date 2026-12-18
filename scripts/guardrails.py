@@ -29,12 +29,16 @@ _STAT_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Acronyms, mixed-case identifiers, and generalized hyphenated foreign/scientific terms (GAP-06).
+# Acronyms, mixed-case identifiers, and generalized 2-to-4-part hyphenated foreign/scientific terms.
+# Uses negative lookaround instead of \b so compounds like 'end-to-end' are NEVER sliced into 'to-end'.
 _ACRONYM_TECH_RE = re.compile(
-    r"\b(?:[A-Z]{2,}[0-9a-zA-Z\-]*|[a-z]{1,2}[A-Z][a-zA-Z0-9\-]*)\b"
+    r"(?<![A-Za-z0-9\-])(?:[A-Z]{2,}[0-9a-zA-Z\-]*|[a-z]{1,2}[A-Z][a-zA-Z0-9\-]*)(?![A-Za-z0-9\-])"
 )
 _HYPHENATED_SCIENTIFIC_RE = re.compile(
-    r"\b(?:[A-Za-z][0-9]|[a-zA-Z]{1,12})-(?:score|fold|test|value|square|gram|ray|tuning|recall|time|end|blind|control|sectional|efficacy|based|benefit|strain|linear|parametric|situ|vivo|vitro|hoc|priori|posteriori|learning|scaling|pooling|matching|making|oriented|driven|aware|free|level|stage|step|pass|shot|modal|lingual|domain|class|label|task|layer|scale|rate|size|box|set|net|tree|mean|median|norm|rank|ratio|index|factor|model|check|split|out|in|off|on|up)\b",
+    r"(?<![A-Za-z0-9\-])(?:"
+    r"[a-zA-Z]{2,12}-(?:to|of-the|by|for|in|on|at)-[a-zA-Z]{2,12}"
+    r"|(?:[A-Za-z][0-9]|[a-zA-Z]{1,12})-(?:score|fold|test|value|square|gram|ray|tuning|recall|time|blind|control|sectional|efficacy|based|benefit|strain|linear|parametric|situ|vivo|vitro|hoc|priori|posteriori|learning|scaling|pooling|matching|making|oriented|driven|aware|free|level|stage|step|pass|shot|modal|lingual|domain|class|label|task|layer|scale|rate|size|box|set|net|tree|mean|median|norm|rank|ratio|index|factor|model|check|split)"
+    r")(?![A-Za-z0-9\-])",
     re.IGNORECASE,
 )
 _TITLE_CASE_PHRASE_RE = re.compile(r"\b[A-Z][a-z]+(?:\s+(?:of|on|in|and|to|for|the)?\s*[A-Z][a-z]+)+\b")
@@ -197,27 +201,27 @@ _BARE_AFFIX_TOKEN_RE = re.compile(
 _BULLET_LINE_RE = re.compile(r"^\s*(?:[-•▪▫►▸●○]|\*(?!\S*\*))\s+(.*)$")
 _NUMBERED_LINE_RE = re.compile(r"^\s*(\d+)[.)]\s+(.*)$")
 
-# Generalized structural AI rhetoric and opener/closer cliches (v1.4 GAP-1.4.2).
+# Generalized structural AI rhetoric and opener/closer cliches (v1.4.1).
 _RHETORIC_CLICHE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("tidak hanya ... tetapi juga", re.compile(r"\btidak hanya\b.{1,140}\btetapi juga\b", re.IGNORECASE)),
     ("bukan hanya/sekadar ... melainkan", re.compile(r"\bbukan (?:hanya|sekadar)\b.{1,140}\bmelainkan\b", re.IGNORECASE)),
     ("menjembatani kesenjangan", re.compile(r"\bmenjembatani kesenjangan\b", re.IGNORECASE)),
     ("membuka peluang/cakrawala baru", re.compile(r"\bmembuka (?:peluang|cakrawala) baru\b", re.IGNORECASE)),
-    ("kontribusi bermakna", re.compile(r"\bkontribusi (?:yang )?bermakna\b", re.IGNORECASE)),
-    ("landasan kukuh", re.compile(r"\blandasan (?:yang )?(?:kukuh|kokoh)\b", re.IGNORECASE)),
+    ("kontribusi bermakna/berarti", re.compile(r"\b(?:memberikan )?kontribusi (?:yang )?(?:bermakna|berarti)\b", re.IGNORECASE)),
+    ("landasan kukuh / fondasi penelitian", re.compile(r"\b(?:landasan (?:yang )?(?:kukuh|kokoh)|(?:menjadi )?fondasi bagi (?:penelitian|riset)(?: selanjutnya| masa depan)?)\b", re.IGNORECASE)),
     ("peran krusial", re.compile(r"\bperan(?:an)? (?:yang )?(?:sangat )?krusial\b", re.IGNORECASE)),
     ("pembuka era klise", re.compile(r"\b(?:di|pada|dalam|di tengah) era\b", re.IGNORECASE)),
-    ("penutup/klise keseluruhan", re.compile(r"(?m)(?:^|[.!?]\s+)(?:Secara keseluruhan|Sebagai penutup|Sebagai kesimpulan|Dapat disimpulkan bahwa)\b", re.IGNORECASE)),
+    ("penutup/transisi klise", re.compile(r"(?m)(?:^|[.!?]\s+)(?:Secara keseluruhan|Secara umum|Dengan demikian|Sebagai penutup|Sebagai kesimpulan|Dapat disimpulkan bahwa)\b", re.IGNORECASE)),
     ("pembuka mekanis AI", re.compile(r"(?m)^(?:Berdasarkan hasil eksperimen|Hasil tersebut menunjukkan bahwa|Tidak dapat dipungkiri bahwa)", re.IGNORECASE)),
 ]
 
-# Deterministic opener/closer cliche cleaners (v1.4 GAP-1.4.2).
+# Deterministic opener/closer cliche cleaners (v1.4.1).
 _ERA_OPENER_RE = re.compile(
     r"(?m)^((?:Pada|Di|Dalam|Di tengah)\s+era\s+[^,.\n]{3,110},\s*)",
     re.IGNORECASE,
 )
 _CLICHE_SENTENCE_OPENER_RE = re.compile(
-    r"(?m)(^|[.!?]\s+)(?:Secara keseluruhan|Sebagai penutup|Sebagai kesimpulan|Oleh karena itu,\s+dapat disimpulkan bahwa|Dapat disimpulkan bahwa|Penting untuk dicatat bahwa|Perlu dicatat bahwa|Tidak dapat dipungkiri bahwa|Tak dapat dipungkiri bahwa),?\s+",
+    r"(?m)(^|[.!?]\s+)(?:Secara keseluruhan|Secara umum|Dengan demikian|Sebagai penutup|Sebagai kesimpulan|Oleh karena itu,\s+dapat disimpulkan bahwa|Dapat disimpulkan bahwa|Penting untuk dicatat bahwa|Perlu dicatat bahwa|Tidak dapat dipungkiri bahwa|Tak dapat dipungkiri bahwa),?\s+",
     re.IGNORECASE,
 )
 
@@ -352,7 +356,19 @@ def extract_protected_entities(
                 detected_foreign_terms.append(span_text)
 
     manual_terms = _dedupe_preserve_order(user_locked_terms or [])
-    auto_locked = _dedupe_preserve_order(auto_terms)
+    auto_locked_raw = _dedupe_preserve_order(auto_terms)
+    # Drop any hyphenated sub-fragment (e.g. 'to-end') already covered by a longer compound ('end-to-end').
+    auto_locked = [
+        term for term in auto_locked_raw
+        if not (
+            "-" in term
+            and any(
+                other.lower() != term.lower()
+                and (other.lower().endswith("-" + term.lower()) or other.lower().startswith(term.lower() + "-"))
+                for other in auto_locked_raw
+            )
+        )
+    ]
     all_locked_terms = _dedupe_preserve_order(manual_terms + auto_locked)
     all_foreign_terms = _dedupe_preserve_order(detected_foreign_terms)
 
@@ -833,7 +849,7 @@ def run_pass3(
     locked_terms: list[str] | None = None,
     plain_output: bool = False,
 ) -> dict[str, Any]:
-    """Run full v1.4 deterministic Pass 3 cleanup and quality audit."""
+    """Run full v1.4.1 deterministic Pass 3 cleanup and quality audit."""
     protected = extract_protected_entities(
         source_text if source_text is not None else draft_text,
         user_locked_terms=locked_terms,

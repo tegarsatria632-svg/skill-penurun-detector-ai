@@ -6,7 +6,7 @@ description: >-
   Menggunakan 3-Pass Deconstruction Pipeline (Fact Distillation, Zero-Context
   Human-Cadence Reconstruction, dan Deterministic Guardrails) dengan kepatuhan
   penuh EYD V, TBBBI, penomoran berurut, anti-klise, dan nol halusinasi istilah.
-version: 1.4.0
+version: 1.4.1
 ---
 
 # Skill Penurun Detektor AI (Akademik Bahasa Indonesia v1.4)
@@ -44,8 +44,8 @@ Lakukan tahap ini secara internal sebelum menulis satu kalimat pun untuk penggun
 1. **Bongkar teks sumber menjadi catatan fakta atomik ringkas** (8 sampai 16 kata per baris, berformat `[subjek] | [fakta/relasi] | [angka + makna ukurannya]`). Buang total gaya bahasa, urutan klausa, dan susunan kalimat sumber.
 2. **Hapus mutlak seluruh klise pembuka, penghubung mekanis, dan penutup AI:**
    * Pembuka temporal: *"Di era..."*, *"Pada era..."*, *"Dalam era..."*, *"Di tengah era..."*, *"Seiring dengan perkembangan..."*.
-   * Transisi/penutup kosong: *"Secara keseluruhan,"*, *"Sebagai penutup,"*, *"Sebagai kesimpulan,"*, *"Dapat disimpulkan bahwa"*, *"Penting untuk dicatat bahwa"*, *"Tidak dapat dipungkiri bahwa"*.
-   * Retorika hiperbola: *"tidak hanya... tetapi juga"*, *"bukan sekadar... melainkan"*, *"menjembatani kesenjangan"*, *"membuka peluang/cakrawala baru"*, *"kontribusi bermakna"*, *"landasan kukuh"*, *"peran krusial"*.
+   * Transisi/penutup kosong: *"Secara keseluruhan,"*, *"Secara umum,"*, *"Dengan demikian,"*, *"Sebagai penutup,"*, *"Sebagai kesimpulan,"*, *"Dapat disimpulkan bahwa"*, *"Penting untuk dicatat bahwa"*, *"Tidak dapat dipungkiri bahwa"*.
+   * Retorika hiperbola: *"tidak hanya... tetapi juga"*, *"bukan sekadar... melainkan"*, *"menjembatani kesenjangan"*, *"membuka peluang/cakrawala baru"*, *"kontribusi bermakna"*, *"memberikan kontribusi yang berarti"*, *"landasan kukuh"*, *"menjadi fondasi bagi penelitian selanjutnya"*, *"peran krusial"*.
    * Kalimat rangkuman template di ujung paragraf yang hanya mengulang klaim umum tanpa data baru.
 3. **Kunci integritas data 100%:** Pertahankan persis seluruh rujukan (`Tabel 2.1`, `Gambar 4`, `Persamaan 1`), angka dan makna ukurannya (jangan tertukar antarbesaran), jumlah sampel (`120 responden`, `250 emiten`, `50 epoch`), persen rapat (`93,4%`), satuan/resolusi (`640x640 px`, `11,8 ms`, `0,25 mm`), kutipan harfiah (mis. `"cerdas"`), sitasi akademik (`(Gunawan, 2026)` atau `[1]`), dan kepanjangan istilah lengkap dari sumber.
 4. **Tandai daftar eksplisit:** Jika teks sumber memiliki daftar langkah/poin (bullet atau angka), tandai kelompok tersebut sebagai `[DAFTAR BERURUT]`.
@@ -55,10 +55,11 @@ Lakukan tahap ini secara internal sebelum menulis satu kalimat pun untuk penggun
 
 Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pass 1** (perlakukan seolah teks asli tidak ada):
 
-1. **Pembalikan Urutan Intra-Paragraf (Wajib):**
+1. **Pembalikan Urutan Intra-Paragraf & Pemadatan Paragraf (Wajib):**
    * Jangan ikuti urutan kalimat 1-ke-1 dari teks sumber. Balik atau silangkan urutan penyebutan informasi di dalam setiap paragraf.
    * Awali langsung dari temuan kuantitatif kunci, kondisi empiris, atau konsekuensi teknis; sisipkan rujukan `Tabel`/`Gambar` di tengah atau akhir kalimat.
-   * Gabungkan metrik atau fakta serumpun ke dalam 1-2 kalimat padat, bukan 4 kalimat pendek terpisah yang sejajar 1-ke-1.
+   * **Pemadatan paragraf bukti/metrik:** Jika satu paragraf memuat 4+ metrik/temuan sejajar, padatkan menjadi **2 sampai 3 kalimat** yang menggabungkan metrik terkait secara natural.
+   * **Pemadatan paragraf penutup:** Batasi paragraf akhir/kesimpulan menjadi **maksimal 2 kalimat lugas** tanpa transisi klise (*"Secara umum,"*, *"Dengan demikian,"*) maupun frasa penutup generik (*"memberikan kontribusi yang berarti"*, *"menjadi fondasi bagi penelitian selanjutnya"*).
    * Leburkan makna evaluatif langsung ke dalam kalimat bukti utama tanpa kalimat penutup template di ujung paragraf.
 2. **Kontras Ritme Kalimat (Burstiness Tinggi):**
    * Hindari membuat semua kalimat sepanjang 12-16 kata.
@@ -77,9 +78,10 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * Setiap blok daftar/langkah wajib ditulis pada baris terpisah (dipisahkan `\n`) memakai angka berurut `1. `, `2. `, `3. ` dengan satu spasi setelah titik.
    * Dilarang memakai bullet simbol (`-`, `*`, `•`, `▪`) dan dilarang menempelkan nomor dalam satu baris (`utama:1. ... selesai.2.`).
    * Jika teks sumber tidak berisi daftar, tulis sebagai paragraf prosa normal.
-6. **Kepatuhan EYD V Lintas Bidang & Kebersihan Karakter:**
-   * Miringkan secara konsisten seluruh istilah asing/Latin non-KBBI (termasuk frasa multi-kata dan istilah ber-hyphen seperti *F1-score*, *p-value*, *chi-square*, *self-efficacy*, *cross-sectional*) secara merata di semua paragraf.
-   * Pisahkan imbuhan/bentuk terikat Bahasa Indonesia + kata asing dengan tanda hubung ASCII `-` dan miringkan hanya unsur asingnya (`di-training`, `di-screening`, `di-hedging`, `pra-processing`, `non-linear`, `non-retroactive`). Untuk kata serapan baku KBBI (*diunggah, sistem, analisis, akurasi, evaluasi, validasi, konvensional*), tulis tegak.
+6. **Kepatuhan EYD V Lintas Bidang & Kebersihan Karakter (Prinsip Umum, Bukan Daftar Tertutup):**
+   * Berlaku umum untuk seluruh istilah asing/Latin non-KBBI di bidang ilmu apa pun (contoh yang disebut di sini hanyalah ilustrasi format, bukan daftar tertutup).
+   * Miringkan secara konsisten seluruh istilah asing/Latin non-KBBI (termasuk frasa multi-kata dan kata majemuk ber-hyphen 2-4 bagian seperti *end-to-end*, *state-of-the-art*, *peer-to-peer*, *F1-score*, *p-value*, *chi-square*, *self-efficacy*, *cross-sectional*, *double-blind*) secara utuh tanpa pernah memotong sebagian frasanya.
+   * Pisahkan imbuhan/bentuk terikat Bahasa Indonesia + kata asing dengan tanda hubung ASCII `-` dan miringkan hanya unsur asingnya (`di-*training*`, `di-*screening*`, `di-*hedging*`, `di-*scaffolding*`, `pra-*processing*`, `non-*linear*`, `non-*retroactive*`). Untuk kata serapan baku KBBI (*diunggah, sistem, analisis, akurasi, evaluasi, validasi, konvensional*), tulis tegak.
    * Pertahankan singkatan kapital penuh (`CNN`, `WHO`, `ROE`, `OJK`, `ANOVA`, `SPSS`) serta label `Tabel`/`Gambar` dalam huruf tegak.
    * Gunakan hanya tanda baca ASCII standar (`-`, `"`, `'`, `x` kecil untuk resolusi `640x640 px`, persen rapat `93,4%`). Dilarang memakai tanda pisah panjang (em-dash/en-dash), simbol kali Unicode, kutip lengkung, heading `#`, bold `**`, atau bintang bertumpuk.
 

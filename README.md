@@ -335,10 +335,15 @@ python scripts/export_docx.py --input final.txt --output hasil-final.docx --titl
 python scripts/export_docx.py --input final.txt --output hasil-final.txt
 ```
 
-**Menyematkan Gambar & Tabel Asli Pengguna dengan Word `Insert Caption` (`SEQ`):**
-Di dalam file teks masukan untuk `export_docx.py`, cantumkan baris direktif berikut agar gambar/tabel asli lampiran pengguna tersemat langsung dengan caption otomatis Microsoft Word (style `Caption` + field `SEQ Gambar` / `SEQ Tabel`):
+**Menyematkan Gambar & Tabel Asli Pengguna (`Insert Caption`) serta Heading & Daftar Isi Otomatis (`[TOC]`):**
+Di dalam file teks masukan untuk `export_docx.py`, gunakan awalan `# `, `## `, `### ` untuk setiap Bab dan Subbab agar otomatis memakai style Word `Heading 1`, `Heading 2`, `Heading 3` (terbaca Daftar Isi otomatis), serta direktif berikut untuk Daftar Isi, gambar asli, dan tabel asli pengguna (style `Caption` + field `SEQ Gambar` / `SEQ Tabel`):
 
 ```text
+[TOC]
+
+# BAB I PENDAHULUAN
+## 1.1 Latar Belakang
+
 [TABLE: path/ke/tabel-asli.csv | Ringkasan hasil pengukuran]
 
 [IMAGE: path/ke/gambar-asli.png | Grafik perbandingan hasil uji]

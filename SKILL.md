@@ -49,6 +49,7 @@ Jika pengguna melampirkan template file atau pedoman penulisan:
      ```bash
      python scripts/export_docx.py --input final.txt --template path/ke/template.docx --output hasil-sesuai-template.docx
      ```
+   * **Heading wajib untuk Daftar Isi otomatis (Laporan/Makalah/Skripsi/Tesis):** Jika template atau dokumen memuat Daftar Isi (atau struktur bab dan subbab), setiap judul Bab wajib menggunakan style Word **`Heading 1`**, Subbab tingkat 1 menggunakan **`Heading 2`**, dan Subbab tingkat 2 menggunakan **`Heading 3`** (bukan teks biasa yang ditebalkan/diperbesar manual) agar fitur *Table of Contents* / Daftar Isi otomatis di Microsoft Word langsung mendeteksi seluruh bab dan subbab secara akurat. Pada `scripts/export_docx.py`, gunakan awalan `# `, `## `, `### ` untuk memetakan otomatis ke `Heading 1`, `Heading 2`, `Heading 3` (serta `[TOC]` bila perlu menyisipkan field Daftar Isi otomatis Word).
    * Bersihkan seluruh teks petunjuk/contoh bawaan template agar tidak tertinggal di file akhir. Jika ada bagian wajib yang datanya belum diberikan pengguna (misalnya afiliasi, data uji, atau referensi), beri penanda jelas untuk dilengkapi pengguna tanpa mengarang data fiktif.
    * Cantumkan ringkasan singkat kecocokan format fisik dan aturan isi per bagian yang diterapkan agar pengguna dapat memverifikasinya. Jika ada aturan yang ambigu pada template, tanyakan atau catat secara transparan.
 
@@ -69,6 +70,32 @@ Jika pengguna melampirkan template file atau pedoman penulisan:
    * Saat mengekspor dengan `scripts/export_docx.py`, gunakan direktif berikut agar gambar/tabel asli pengguna tersemat langsung dengan Word `Insert Caption` asli:
      * Gambar asli: `[IMAGE: path/ke/gambar-pengguna.png | Keterangan gambar]`
      * Tabel asli (`.csv` atau `.docx`): `[TABLE: path/ke/tabel-pengguna.csv | Keterangan tabel]`
+
+---
+
+## Aturan Daftar Pustaka Anti-Halusinasi (Lengkap + DOI) & Kode RIS (Mendeley / Zotero)
+
+1. **Daftar Pustaka & Sitasi Wajib Lengkap dan Anti-Halusinasi:**
+   * **Dilarang keras mengarang referensi:** Jangan pernah membuat nama penulis, tahun terbit, judul artikel/buku, nama jurnal, volume/halaman, maupun nomor DOI fiktif.
+   * **Identitas wajib lengkap:** Setiap entri daftar pustaka wajib memuat minimal **nama penulis, tahun terbit, judul lengkap, nama jurnal/penerbit (serta volume/nomor/halaman bila artikel jurnal), dan DOI resmi** (atau ISBN/URL resmi jika buku/dokumen memang tidak memiliki DOI) yang bersumber dari lampiran pengguna atau sumber nyata yang terverifikasi.
+   * **Transparansi jika data belum lengkap:** Apabila DOI atau bagian metadata belum tersedia atau tidak dapat diverifikasi, dilarang menebak; tulis penanda eksplisit `[PERLU VERIFIKASI DOI / LENGKAPI METADATA]` atau minta pengguna melampirkan referensi aslinya.
+2. **Pembuatan Kode RIS (`.ris`) untuk Sitasi Manual via Mendeley / Zotero:**
+   * Jika pengguna/mahasiswa meminta kode **RIS (`.ris`)** agar dapat diimpor manual ke **Mendeley** atau **Zotero** (`File -> Import -> RIS`), susun blok RIS standar hanya dari metadata referensi nyata yang terverifikasi:
+     ```text
+     TY  - JOUR
+     AU  - NamaBelakang, NamaDepan
+     PY  - YYYY
+     TI  - Judul lengkap artikel
+     JO  - Nama jurnal
+     VL  - Volume
+     IS  - Nomor
+     SP  - Halaman awal
+     EP  - Halaman akhir
+     DO  - Nomor DOI resmi
+     UR  - Tautan resmi
+     ER  - 
+     ```
+   * Gunakan tipe `TY` sesuai jenis sumber (`JOUR` artikel jurnal, `BOOK` buku, `CONF` prosiding, `RPRT` laporan), tulis satu baris `AU  - ` untuk setiap penulis, dan **dilarang mengisi `DO  - ` atau tag lain dengan data rekaan** (kosongkan/lewati field yang datanya belum tersedia dan beri catatan agar pengguna memverifikasinya).
 
 ---
 

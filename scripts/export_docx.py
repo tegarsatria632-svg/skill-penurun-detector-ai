@@ -20,6 +20,7 @@ _NUMBERED_ITEM_RE = re.compile(r"^\s*(\d+)\.\s+(.*)$")
 _HEADING_LINE_RE = re.compile(r"^(#{1,3})\s+(.*)$")
 _IMAGE_DIRECTIVE_RE = re.compile(r"^\[IMAGE:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]$", re.IGNORECASE)
 _TABLE_DIRECTIVE_RE = re.compile(r"^\[TABLE:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]$", re.IGNORECASE)
+_TOC_DIRECTIVE_RE = re.compile(r"^\[(?:TOC|DAFTAR\s+ISI)\]$", re.IGNORECASE)
 _W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 
@@ -204,6 +205,11 @@ def inspect_docx_template(template_path: Path) -> dict[str, Any]:
 
     header_texts = [p.text.strip() for p in sec.header.paragraphs if p.text and p.text.strip()]
     footer_texts = [p.text.strip() for p in sec.footer.paragraphs if p.text and p.text.strip()]
+    doc_xml_str = doc.element.body.xml
+    has_toc = (
+        "TOC " in doc_xml_str
+        or any("daftar isi" in p.text.lower() for p in doc.paragraphs if p.text)
+    )
 
     return {
         "template_file": str(template_path),
@@ -220,6 +226,7 @@ def inspect_docx_template(template_path: Path) -> dict[str, Any]:
             },
             "has_header": bool(header_texts),
             "has_footer": bool(footer_texts),
+            "has_toc": has_toc,
         },
         "normal_style": {
             "font_name": normal.font.name or body_fallback.get("font_name"),
@@ -329,6 +336,57 @@ def _ensure_caption_style(doc) -> str:
     return "Caption"
 
 
+def _enable_update_fields_on_open(doc) -> None:
+    """Instruct Word to refresh TOC and SEQ caption fields automatically when opening the document."""
+    from docx.oxml import OxmlElement
+
+    settings_elm = doc.settings.element
+    if settings_elm.find(f"{_W_NS}updateFields") is None:
+        upd = OxmlElement("w:updateFields")
+        upd.set(f"{_W_NS}val", "true")
+        settings_elm.append(upd)
+
+
+def add_word_toc_field(doc) -> None:
+    """Insert a genuine Microsoft Word Table of Contents OOXML field covering Heading 1 to Heading 3."""
+    from docx.oxml import OxmlElement
+
+    p = doc.add_paragraph()
+
+    r_begin = OxmlElement("w:r")
+    fld_begin = OxmlElement("w:fldChar")
+    fld_begin.set(f"{_W_NS}fldCharType", "begin")
+    r_begin.append(fld_begin)
+    p._p.append(r_begin)
+
+    r_instr = OxmlElement("w:r")
+    instr = OxmlElement("w:instrText")
+    instr.set(_XML_SPACE, "preserve")
+    instr.text = ' TOC \\o "1-3" \\h \\z \\u '
+    r_instr.append(instr)
+    p._p.append(r_instr)
+
+    r_sep = OxmlElement("w:r")
+    fld_sep = OxmlElement("w:fldChar")
+    fld_sep.set(f"{_W_NS}fldCharType", "separate")
+    r_sep.append(fld_sep)
+    p._p.append(r_sep)
+
+    r_placeholder = OxmlElement("w:r")
+    t_placeholder = OxmlElement("w:t")
+    t_placeholder.text = "Klik kanan lalu pilih Update Field untuk memperbarui Daftar Isi otomatis."
+    r_placeholder.append(t_placeholder)
+    p._p.append(r_placeholder)
+
+    r_end = OxmlElement("w:r")
+    fld_end = OxmlElement("w:fldChar")
+    fld_end.set(f"{_W_NS}fldCharType", "end")
+    r_end.append(fld_end)
+    p._p.append(r_end)
+
+    _enable_update_fields_on_open(doc)
+
+
 def add_word_insert_caption(
     doc,
     label: str,
@@ -382,6 +440,7 @@ def add_word_insert_caption(
     clean_cap = caption_text.strip()
     if clean_cap:
         _add_formatted_runs(p, f". {clean_cap}")
+    _enable_update_fields_on_open(doc)
 
 
 def _embed_user_image(
@@ -618,11 +677,17 @@ def export_docx(
             or _HEADING_LINE_RE.match(line)
             or _IMAGE_DIRECTIVE_RE.match(line)
             or _TABLE_DIRECTIVE_RE.match(line)
+            or _TOC_DIRECTIVE_RE.match(line)
             for line in lines
         )
 
         if has_special:
             for line in lines:
+                if _TOC_DIRECTIVE_RE.match(line):
+                    active_list_num_id = None
+                    add_word_toc_field(doc)
+                    continue
+
                 img_match = _IMAGE_DIRECTIVE_RE.match(line)
                 if img_match:
                     active_list_num_id = None
@@ -672,7 +737,7 @@ def export_docx(
                     continue
 
                 level, cleaned_line = _clean_line_preserving_heading(line)
-                if level > 0 and template_path is not None:
+                if level > 0:
                     active_list_num_id = None
                     style_key = f"Heading {level}"
                     p = doc.add_paragraph(

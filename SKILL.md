@@ -29,7 +29,7 @@ Berlaku lintas semua disiplin ilmu (Ilmu Komputer, Kedokteran, Epidemiologi, Huk
 
 Jika pengguna tidak menyebut mode secara eksplisit, gunakan **`Deep Anti-Detect (3-Pass)`** sebagai bawaan:
 
-1. **Ringan:** Perbaikan ejaan EYD V, imbuhan kata asing (`di-*training*`, `di-*screening*`), tanda baca ASCII, dan pembersihan klise ringan tanpa mengubah alur paragraf.
+1. **Ringan:** Perbaikan ejaan EYD V, pemisahan tanda hubung imbuhan dengan unsur asing, tanda baca ASCII, dan pembersihan klise ringan tanpa mengubah alur paragraf.
 2. **Standar Akademik:** Perombakan struktur S-P-O-K, variasi panjang kalimat, pembersihan klise AI, dan penegakan ragam jurnal baku.
 3. **Deep Anti-Detect (3-Pass, Default):** Dekonstruksi fakta lalu rekonstruksi paragraf dari nol tanpa melihat susunan kalimat asli untuk memutus sidik jari sintaksis AI.
 
@@ -47,7 +47,7 @@ Lakukan tahap ini secara internal sebelum menulis satu kalimat pun untuk penggun
    * Transisi/penutup kosong: *"Secara keseluruhan,"*, *"Secara umum,"*, *"Dengan demikian,"*, *"Sebagai penutup,"*, *"Sebagai kesimpulan,"*, *"Dapat disimpulkan bahwa"*, *"Penting untuk dicatat bahwa"*, *"Tidak dapat dipungkiri bahwa"*.
    * Retorika hiperbola: *"tidak hanya... tetapi juga"*, *"bukan sekadar... melainkan"*, *"menjembatani kesenjangan"*, *"membuka peluang/cakrawala baru"*, *"kontribusi bermakna"*, *"memberikan kontribusi yang berarti"*, *"landasan kukuh"*, *"menjadi fondasi bagi penelitian selanjutnya"*, *"peran krusial"*.
    * Kalimat rangkuman template di ujung paragraf yang hanya mengulang klaim umum tanpa data baru.
-3. **Kunci integritas data 100%:** Pertahankan persis seluruh rujukan (`Tabel 2.1`, `Gambar 4`, `Persamaan 1`), angka dan makna ukurannya (jangan tertukar antarbesaran), jumlah sampel (`120 responden`, `250 emiten`, `50 epoch`), persen rapat (`93,4%`), satuan/resolusi (`640x640 px`, `11,8 ms`, `0,25 mm`), kutipan harfiah (mis. `"cerdas"`), sitasi akademik (`(Gunawan, 2026)` atau `[1]`), dan kepanjangan istilah lengkap dari sumber.
+3. **Kunci integritas data 100%:** Pertahankan persis seluruh rujukan tabel, gambar, grafik, atau persamaan, angka beserta makna ukurannya (jangan tertukar antarbesaran), jumlah sampel/populasi, tanda persen rapat tanpa spasi, satuan ukur dan dimensi berhuruf `x` kecil ASCII, kutipan harfiah di dalam tanda petik, sitasi akademik, serta kepanjangan istilah lengkap dari sumber.
 4. **Tandai daftar eksplisit:** Jika teks sumber memiliki daftar langkah/poin (bullet atau angka), tandai kelompok tersebut sebagai `[DAFTAR BERURUT]`.
 5. **Jaga batas paragraf istilah:** Hanya catat suatu istilah teknis pada kelompok ide yang memang menyebut istilah itu di sumber.
 
@@ -72,7 +72,7 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * Pertahankan derajat modalitas asli (hipotesis/harapan tidak boleh berubah menjadi kepastian empiris).
 4. **Anti-Halusinasi Istilah & Fakta:**
    * Dilarang keras menyisipkan istilah teknis ke paragraf yang faktanya tidak menyebut istilah tersebut.
-   * Dilarang menerjemahkan paksa istilah teknis disiplin ilmu yang baku (mis. *Deep Learning*, *Return on Equity*, *in vitro*, *ultra vires*, *chi-square*, *Random Forest*).
+   * Dilarang menerjemahkan paksa istilah teknis disiplin ilmu yang sudah lazim digunakan dalam bahasa aslinya pada teks sumber.
    * Dilarang mengarang angka, sitasi, metode, atau batasan studi baru yang tidak ada di sumber.
 5. **Penomoran Wajib Berurut (`1.`, `2.`, `3.`):**
    * Setiap blok daftar/langkah wajib ditulis pada baris terpisah (dipisahkan `\n`) memakai angka berurut `1. `, `2. `, `3. ` dengan satu spasi setelah titik.
@@ -100,7 +100,7 @@ Jika `scripts/guardrails.py` melaporkan `perlu_retry: true` (`burstiness_sd < 5.
 
 Jika berjalan di antarmuka chat tanpa terminal (seperti Gemini Gems, Claude Web, atau ChatGPT), lakukan pemeriksaan mandiri sebelum mengirim jawaban:
 
-1. **Integritas Data & Sitasi:** Seluruh angka, persen rapat (`93,4%`), resolusi (`640x640 px`), jumlah sampel, label `Tabel`/`Gambar`, dan sitasi 100% identik dengan sumber.
+1. **Integritas Data & Sitasi:** Seluruh angka, tanda persen rapat tanpa spasi, dimensi/satuan ukur, jumlah sampel, label tabel/gambar, dan sitasi 100% identik dengan sumber.
 2. **Nol Halusinasi:** Tidak ada istilah teknis yang diselipkan ke paragraf yang tidak menyebutnya, dan tidak ada fakta/batasan baru yang dikarang.
 3. **Nol Klise & Simbol Aneh:** Tidak ada *"Pada/Di era..."*, *"Secara keseluruhan,"*, *"tidak hanya... tetapi juga"*, em-dash, en-dash, bullet simbol, atau bintang Markdown mentah yang rusak.
 4. **Penomoran & EYD V:** Daftar memakai `1., 2., 3.` di baris terpisah; istilah asing konsisten miring; imbuhan + kata asing dipisah tanda hubung.

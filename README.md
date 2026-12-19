@@ -249,7 +249,7 @@ Setelah skill/Gem aktif, Anda bisa langsung menempel teks akademik dengan contoh
 2. **Mengunci istilah teknis khusus secara manual:**
    ```text
    Sunting teks ini dengan mode Deep Anti-Detect.
-   Kunci istilah berikut agar tidak berubah: Return on Equity, ultra vires, moral hazard, Tabel 3.1.
+   Kunci istilah berikut agar tidak berubah: [Istilah Teknis 1], [Istilah Teknis 2], [Rujukan Tabel/Gambar].
 
    [tempel teks Anda di sini]
    ```
@@ -289,7 +289,7 @@ pip install -r requirements.txt
 python scripts/guardrails.py --source asli.txt --input draf.txt --output final.txt --report
 
 # Tambahkan istilah terkunci manual (dipisahkan koma)
-python scripts/guardrails.py --source asli.txt --input draf.txt --output final.txt --locked "Return on Equity,ultra vires" --report
+python scripts/guardrails.py --source asli.txt --input draf.txt --output final.txt --locked "Istilah Satu,Istilah Dua" --report
 
 # Hasilkan teks polos 100% bersih tanpa tanda bintang Markdown (*)
 python scripts/guardrails.py --input draf.txt --output polos.txt --plain

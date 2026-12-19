@@ -19,9 +19,9 @@ Berlaku lintas semua disiplin ilmu (Ilmu Komputer, Kedokteran, Epidemiologi, Huk
 
 ## Kapan Menggunakan Skill Ini
 
-* Pengguna meminta menurunkan skor deteksi AI, menyunting ulang, atau menghaluskan teks akademik Bahasa Indonesia (skripsi, tesis, disertasi, jurnal SINTA/Scopus, makalah, laporan penelitian).
-* Pengguna memberikan teks hasil draf AI yang terasa kaku, monoton, penuh klise (*"Di era..."*, *"Secara keseluruhan,"*, *"tidak hanya... tetapi juga"*), atau berpola kalimat seragam.
-* **Pengecualian mutlak:** Jangan ubah susunan redaksional butir kuesioner/instrumen tervalidasi, pasal kontrak/hukum harfiah, atau kutipan langsung di dalam tanda petik.
+* Pengguna meminta **menulis naskah akademik Bahasa Indonesia dari awal** (latar belakang, tinjauan pustaka, metode, hasil, pembahasan, simpulan) agar langsung patuh EYD V, TBBBI, dan bergaya peneliti manusia sejak kalimat pertama.
+* Pengguna meminta **menyunting ulang / menurunkan skor deteksi AI** pada teks akademik yang sudah ada (skripsi, tesis, disertasi, jurnal SINTA/Scopus, makalah, laporan penelitian).
+* **Pengecualian mutlak:** Jangan ubah susunan redaksional butir kuesioner/instrumen tervalidasi, pasal kontrak/hukum harfiah, atau kutipan langsung di dalam tanda petik. Jangan mengarang angka empiris atau sitasi fiktif saat menulis dari awal.
 
 ---
 
@@ -78,12 +78,11 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * Setiap blok daftar/langkah wajib ditulis pada baris terpisah (dipisahkan `\n`) memakai angka berurut `1. `, `2. `, `3. ` dengan satu spasi setelah titik.
    * Dilarang memakai bullet simbol (`-`, `*`, `•`, `▪`) dan dilarang menempelkan nomor dalam satu baris (`utama:1. ... selesai.2.`).
    * Jika teks sumber tidak berisi daftar, tulis sebagai paragraf prosa normal.
-6. **Kepatuhan EYD V Lintas Bidang & Kebersihan Karakter (Prinsip Umum, Bukan Daftar Tertutup):**
-   * Berlaku umum untuk seluruh istilah asing/Latin non-KBBI di bidang ilmu apa pun (contoh yang disebut di sini hanyalah ilustrasi format, bukan daftar tertutup).
-   * Miringkan secara konsisten seluruh istilah asing/Latin non-KBBI (termasuk frasa multi-kata dan kata majemuk ber-hyphen 2-4 bagian seperti *end-to-end*, *state-of-the-art*, *peer-to-peer*, *F1-score*, *p-value*, *chi-square*, *self-efficacy*, *cross-sectional*, *double-blind*) secara utuh tanpa pernah memotong sebagian frasanya.
-   * Pisahkan imbuhan/bentuk terikat Bahasa Indonesia + kata asing dengan tanda hubung ASCII `-` dan miringkan hanya unsur asingnya (`di-*training*`, `di-*screening*`, `di-*hedging*`, `di-*scaffolding*`, `pra-*processing*`, `non-*linear*`, `non-*retroactive*`). Untuk kata serapan baku KBBI (*diunggah, sistem, analisis, akurasi, evaluasi, validasi, konvensional*), tulis tegak.
-   * Pertahankan singkatan kapital penuh (`CNN`, `WHO`, `ROE`, `OJK`, `ANOVA`, `SPSS`) serta label `Tabel`/`Gambar` dalam huruf tegak.
-   * Gunakan hanya tanda baca ASCII standar (`-`, `"`, `'`, `x` kecil untuk resolusi `640x640 px`, persen rapat `93,4%`). Dilarang memakai tanda pisah panjang (em-dash/en-dash), simbol kali Unicode, kutip lengkung, heading `#`, bold `**`, atau bintang bertumpuk.
+6. **Kepatuhan EYD V Lintas Bidang & Kebersihan Karakter (Prinsip Universal):**
+   * Berlaku umum untuk seluruh istilah asing/Latin non-KBBI di disiplin ilmu apa pun tanpa daftar kosakata tertutup.
+   * Miringkan secara konsisten dan utuh setiap istilah asing/Latin yang belum diserap KBBI, termasuk frasa multi-kata dan kata majemuk ber-hyphen, tanpa memotong sebagian frasanya.
+   * Pisahkan imbuhan atau bentuk terikat Bahasa Indonesia yang melekat pada unsur asing dengan tanda hubung ASCII `-` dan miringkan hanya unsur asingnya. Tulis tegak untuk kata serapan yang sudah baku di KBBI, singkatan kapital penuh, serta label `Tabel`/`Gambar`.
+   * Gunakan hanya tanda baca ASCII standar (`-`, `"`, `'`, huruf `x` kecil untuk dimensi/resolusi, tanda persen rapat tanpa spasi). Dilarang memakai tanda pisah panjang (em-dash/en-dash), simbol kali Unicode, kutip lengkung, heading `#`, bold `**`, bullet simbol, atau bintang bertumpuk.
 
 ### Pass 3: Deterministic Guardrails & Quality Gate
 

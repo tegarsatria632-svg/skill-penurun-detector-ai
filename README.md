@@ -1,16 +1,18 @@
 # Skill Penurun Detektor AI (Akademik Bahasa Indonesia v1.4.1)
 
-Repositori **Agent Skill** mandiri dari **Humaniz.AI** untuk menyunting ulang naskah akademik Bahasa Indonesia (skripsi, tesis, disertasi, artikel jurnal SINTA/Scopus, makalah, dan laporan penelitian) agar mengalir alami seperti tulisan peneliti manusia dan menurunkan pola deteksi AI, **tanpa perlu menjalankan aplikasi web maupun API Groq**.
+**Agent Skill** dan kumpulan aturan penulisan serta penyuntingan naskah akademik Bahasa Indonesia (skripsi, tesis, disertasi, artikel jurnal SINTA/Scopus, makalah, dan laporan penelitian) yang dapat dipasang langsung pada berbagai AI.
 
-Skill ini dirancang **generik lintas semua disiplin ilmu** (Kedokteran, Epidemiologi, Hukum, Ekonomi, Keuangan, Psikologi, Teknik, Pendidikan, Pertanian, Ilmu Sosial, dan Ilmu Komputer) sehingga tidak terpaku pada kosakata satu bidang tertentu.
+Skill ini bekerja sejak kata pertama, baik saat **menulis naskah baru dari awal** maupun saat **menyunting ulang teks yang sudah ada**, agar tulisan mengalir alami seperti karya peneliti manusia, patuh penuh pada TBBBI dan EYD V, bebas klise khas AI, serta menurunkan pola deteksi AI lintas semua disiplin ilmu (Kedokteran, Epidemiologi, Hukum, Ekonomi, Keuangan, Psikologi, Teknik, Pendidikan, Pertanian, Ilmu Sosial, dan Ilmu Komputer).
 
 ---
 
-## Ringkasan Cara Kerja (3-Pass Pipeline)
+## Ringkasan Cara Kerja
 
-1. **Pass 1 (Fact Distillation):** Membongkar teks sumber menjadi catatan fakta atomik ringkas, membuang total gaya bahasa asli, pembuka klise (*"Di/Pada/Dalam era..."*), transisi/penutup kosong (*"Secara keseluruhan,"*, *"Secara umum,"*, *"Dengan demikian,"*, *"memberikan kontribusi yang berarti"*, *"menjadi fondasi bagi penelitian selanjutnya"*), sambil mengunci 100% angka, satuan, jumlah sampel, tabel/gambar, dan sitasi.
-2. **Pass 2 (Human-Cadence Reconstruction):** Menulis ulang naskah dari nol hanya dari catatan fakta Pass 1 dengan *intra-paragraph reordering*, pemadatan paragraf metrik (2-3 kalimat) dan paragraf penutup (maksimal 2 kalimat lugas), kontras panjang kalimat (*Burstiness SD >= 5.5*, *Trigram Overlap < 30%*), penomoran berurut (`1., 2., 3.`), kepatuhan penuh EYD V lintas bidang, dan anti-halusinasi istilah.
-3. **Pass 3 (Deterministic Guardrails):** Pembersihan otomatis simbol aneh/Unicode tersembunyi, spasi persen (`93,4%`), simbol kali (`640x640 px`), baris baru penomoran, koreksi imbuhan + kata asing (`di-training`, `di-hedging`, `di-screening`, `pra-processing`, `non-linear`, `non-retroactive`), konsistensi cetak miring EYD V (termasuk kata majemuk 2-4 bagian seperti *end-to-end*, *state-of-the-art*, *peer-to-peer*), serta ekspor Microsoft Word (`.docx`) dengan *italic* asli dan `List Number`.
+1. **Saat Menulis dari Awal:** AI langsung menerapkan gaya tulis peneliti manusia, ritme panjang kalimat yang bervariasi, kepatuhan EYD V untuk istilah asing lintas bidang, penomoran berurut, dan larangan mengarang angka empiris maupun sitasi fiktif.
+2. **Saat Menyunting Teks (3-Pass Pipeline):**
+   * **Pass 1 (Fact Distillation):** Membongkar teks sumber menjadi catatan fakta atomik ringkas, membuang gaya bahasa asli, pembuka klise, transisi/penutup kosong, serta kalimat rangkuman template, sambil menjaga 100% angka, satuan, jumlah sampel, label tabel/gambar, dan sitasi.
+   * **Pass 2 (Human-Cadence Reconstruction):** Menulis ulang naskah dari nol hanya dari catatan fakta Pass 1 dengan pembalikan urutan informasi intra-paragraf, pemadatan paragraf bukti/metrik (2-3 kalimat) dan paragraf penutup (maksimal 2 kalimat lugas), variasi panjang kalimat (*Burstiness SD >= 5.5*, *Trigram Overlap < 30%*), penomoran berurut (`1., 2., 3.`), kepatuhan EYD V, dan anti-halusinasi istilah.
+   * **Pass 3 (Deterministic Guardrails):** Validasi dan pembersihan otomatis karakter Unicode tersembunyi, tanda baca ASCII, spasi persen, baris baru penomoran, konsistensi imbuhan + kata asing EYD V, cetak miring utuh tanpa memotong frasa ber-hyphen, serta ekspor Microsoft Word (`.docx`) dengan *italic* asli dan `List Number`.
 
 ---
 

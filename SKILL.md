@@ -129,9 +129,9 @@ Lakukan tahap ini secara internal sebelum menulis satu kalimat pun untuk penggun
 
 Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pass 1** (perlakukan seolah teks asli tidak ada):
 
-1. **Pembalikan Urutan Intra-Paragraf & Pemadatan Paragraf (Wajib):**
+1. **Langsung ke Inti Masalah, Pembalikan Urutan Intra-Paragraf, & Pemadatan Paragraf (Wajib):**
+   * **Langsung serang inti masalah tanpa basa-basi:** awali setiap bagian dan paragraf langsung dari persoalan pokok, temuan kuantitatif kunci, kondisi empiris, atau konsekuensi teknis tanpa kalimat pengantar umum berputar-putar; sisipkan rujukan `Tabel`/`Gambar` di tengah atau akhir kalimat.
    * Jangan ikuti urutan kalimat 1-ke-1 dari teks sumber. Balik atau silangkan urutan penyebutan informasi di dalam setiap paragraf.
-   * Awali langsung dari temuan kuantitatif kunci, kondisi empiris, atau konsekuensi teknis; sisipkan rujukan `Tabel`/`Gambar` di tengah atau akhir kalimat.
    * **Pemadatan paragraf bukti/metrik:** Jika satu paragraf memuat 4+ metrik/temuan sejajar, padatkan menjadi **2 sampai 3 kalimat** yang menggabungkan metrik terkait secara natural.
    * **Pemadatan paragraf penutup:** Batasi paragraf akhir/kesimpulan menjadi **maksimal 2 kalimat lugas** tanpa transisi klise (*"Secara umum,"*, *"Dengan demikian,"*) maupun frasa penutup generik (*"memberikan kontribusi yang berarti"*, *"menjadi fondasi bagi penelitian selanjutnya"*).
    * Leburkan makna evaluatif langsung ke dalam kalimat bukti utama tanpa kalimat penutup template di ujung paragraf.
@@ -140,7 +140,9 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * Wajib sisipkan minimal 2-3 kalimat pendek yang tajam dan lugas (5 sampai 9 kata, tepat satu fakta inti).
    * Wajib padukan dengan minimal 2-3 kalimat analitis yang panjang dan bertingkat (26 sampai 36 kata, merajut 2-3 fakta dengan konjungsi subordinatif seperti *sehingga, sementara, karena, meskipun, guna*).
    * Target terukur: standar deviasi panjang kalimat (`burstiness_sd`) minimal **5.5 kata** dan *trigram overlap* terhadap input **kurang dari 30%**.
-3. **Ragam Jurnal Ilmiah Baku (TBBBI):**
+3. **Ragam Jurnal Ilmiah Baku (TBBBI), Kalimat Pasif Objektif, & Struktur S-P-O-K Padat:**
+   * **Kalimat pasif yang dingin dan objektif:** utamakan konstruksi pasif ilmiah yang dingin, netral, dan objektif tanpa nada emosional maupun kata ganti orang pertama yang subjektif (*saya, kami, kita*).
+   * **Struktur S-P-O-K padat & hemat kata:** susun kalimat dengan kerangka Subjek-Predikat-Objek-Keterangan (S-P-O-K) yang jelas, tegas, dan hemat kata per kalimat agar tidak bertele-tele; setiap kata harus membawa muatan informasi nyata tanpa pengisi hampa.
    * Pangkas verba ringan hampa (*melakukan analisis terhadap* menjadi *menganalisis*, *memberikan pengaruh terhadap* menjadi *memengaruhi*, *mengalami peningkatan sebesar* menjadi *meningkat sebesar*).
    * Gunakan ragam tulis formal ilmiah tanpa kosakata percakapan (*bikin, nggak, gak, cuma, banget, kayaknya, gimana*) dan tanpa padanan sastra janggal.
    * Pertahankan derajat modalitas asli (hipotesis/harapan tidak boleh berubah menjadi kepastian empiris).

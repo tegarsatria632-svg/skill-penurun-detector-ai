@@ -39,6 +39,8 @@ Jika pengguna melampirkan template file atau pedoman penulisan:
      * **Halaman & Tata Letak:** ukuran kertas (A4, Letter, B5, dsb.), orientasi (portrait/landscape), margin atas/bawah/kiri/kanan, jumlah kolom (1 atau 2 kolom), serta *header/footer* dan penomoran halaman.
      * **Tipografi per Elemen:** jenis huruf (*font family*), ukuran huruf (*font size*), tebal/miring, dan kapitalisasi untuk Judul, Bab/Heading 1, Subbab/Heading 2-3, Teks Isi (*Body*), Abstrak, Keterangan Tabel/Gambar (*Caption*), Catatan Kaki, dan Daftar Pustaka.
      * **Paragraf:** spasi antarbaris (*line spacing*), jarak sebelum/sesudah paragraf (*space before/after*), perataan teks (*justify*/kiri/tengah), serta indentasi baris pertama.
+     * **Format Tabel pada Template:** gaya garis (*border*) apakah tabel terbuka tiga garis horizontal (tanpa garis vertikal) atau bergaris penuh (*grid*), jenis dan ukuran huruf isi serta kepala tabel, spasi sel (umumnya 1,0), *bold*/arsiran (*shading*) baris kepala tabel, perataan kolom teks vs angka, *repeat header row* lintas halaman, serta posisi *caption* dan sumber/catatan tabel.
+     * **Format Rumus & Persamaan:** posisi persamaan, gaya penomoran persamaan `(1)` atau `(2.1)`, serta kewajiban memakai Equation asli Word (OMML).
    * Baca dan patuhi seluruh **aturan isi per bagian** yang tertulis di dalam template:
      * **Struktur & Nama Bagian Wajib:** ikuti persis urutan bab/bagian dan pola penomoran bab/subbab pada template; jangan melompati atau mengganti nama bagian wajib template.
      * **Batasan Kuantitatif & Metadata:** patuhi batas jumlah kata/karakter (judul, abstrak, atau tiap bagian bila diatur), jumlah serta format kata kunci, format metadata (judul dwibahasa, nama penulis, afiliasi, surel), dan minimal jumlah rujukan bila dipersyaratkan.
@@ -96,6 +98,19 @@ Jika pengguna melampirkan template file atau pedoman penulisan:
      ER  - 
      ```
    * Gunakan tipe `TY` sesuai jenis sumber (`JOUR` artikel jurnal, `BOOK` buku, `CONF` prosiding, `RPRT` laporan), tulis satu baris `AU  - ` untuk setiap penulis, dan **dilarang mengisi `DO  - ` atau tag lain dengan data rekaan** (kosongkan/lewati field yang datanya belum tersedia dan beri catatan agar pengguna memverifikasinya).
+
+---
+
+## Aturan Format Tabel Template & Rumus/Persamaan (LaTeX & Word Equation OMML)
+
+1. **Format Tabel Wajib Mengikuti Template (atau Standar Tiga Garis Ilmiah):**
+   * Jika template memuat contoh tabel, tiru persis gaya *border* (tabel terbuka tiga garis horizontal tanpa garis vertikal vs bergaris penuh/*grid*), jenis dan ukuran huruf, spasi tunggal (`1,0`) di dalam sel, *bold*/arsiran (*shading*) baris header, perataan teks/angka, *repeat header row* lintas halaman (`<w:tblHeader/>`), serta posisi sumber/catatan tabel.
+   * Jika template tidak mencontohkan format tabel, gunakan standar ilmiah **tiga garis horizontal terbuka** (garis atas tabel, garis bawah header, garis bawah penutup tabel; tanpa garis vertikal), spasi `1,0`, header tebal dengan *repeat header row*, dan **Insert Caption** `SEQ Tabel` di atas tabel.
+2. **Rumus & Persamaan Wajib Format LaTeX / Equation Asli Word (OMML):**
+   * Dilarang menulis rumus matematika, statistik, fisika, kimia, atau teknik sebagai teks datar polos (`a/b`, `x^2`, `sqrt(x)` tanpa format persamaan).
+   * **Di chat / Markdown / LaTeX:** tulis persamaan berdiri sendiri (*display equation*) menggunakan blok **LaTeX (`$$...$$`)** dengan penomoran berurut sesuai template (`(1)`, `(2)` atau `(2.1)`), dan tulis notasi rumus/variabel di dalam kalimat menggunakan **LaTeX inline (`$...$`)**.
+   * **Di file Word (`.docx`):** setiap rumus wajib menggunakan fitur **Insert Equation asli Microsoft Word (OOXML OMML `<m:oMathPara>` / `<m:oMath>`)** agar dapat diedit langsung di Word (bukan teks datar dan bukan gambar), dengan posisi rumus di tengah dan nomor persamaan rata kanan.
+   * Pada `scripts/export_docx.py`, gunakan direktif `[EQUATION: ekspresi_latex | (1)]` atau blok `$$ ekspresi_latex $$` untuk menyisipkan native Word OMML Equation otomatis.
 
 ---
 

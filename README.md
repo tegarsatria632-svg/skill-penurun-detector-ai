@@ -356,8 +356,8 @@ python scripts/export_docx.py --input final.txt --output hasil-final.docx --titl
 python scripts/export_docx.py --input final.txt --output hasil-final.txt
 ```
 
-**Menyematkan Gambar & Tabel Asli Pengguna (`Insert Caption`) serta Heading & Daftar Isi Otomatis (`[TOC]`):**
-Di dalam file teks masukan untuk `export_docx.py`, gunakan awalan `# `, `## `, `### ` untuk setiap Bab dan Subbab agar otomatis memakai style Word `Heading 1`, `Heading 2`, `Heading 3` (terbaca Daftar Isi otomatis), serta direktif berikut untuk Daftar Isi, gambar asli, dan tabel asli pengguna (style `Caption` + field `SEQ Gambar` / `SEQ Tabel`):
+**Menyematkan Gambar & Tabel Asli Pengguna (`Insert Caption`), Rumus Equation Word (`OMML`), serta Heading & Daftar Isi Otomatis (`[TOC]`):**
+Di dalam file teks masukan untuk `export_docx.py`, gunakan awalan `# `, `## `, `### ` untuk setiap Bab dan Subbab agar otomatis memakai style Word `Heading 1`, `Heading 2`, `Heading 3` (terbaca Daftar Isi otomatis), serta direktif berikut untuk Daftar Isi, persamaan Equation asli Word (OMML), gambar asli, dan tabel asli pengguna (mewarisi gaya tabel template atau standar tiga garis ilmiah + `SEQ Tabel`):
 
 ```text
 [TOC]
@@ -365,11 +365,13 @@ Di dalam file teks masukan untuk `export_docx.py`, gunakan awalan `# `, `## `, `
 # BAB I PENDAHULUAN
 ## 1.1 Latar Belakang
 
+[EQUATION: \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i | (1)]
+
 [TABLE: path/ke/tabel-asli.csv | Ringkasan hasil pengukuran]
 
 [IMAGE: path/ke/gambar-asli.png | Grafik perbandingan hasil uji]
 ```
-*(Untuk menyalin tabel dari file Word lampiran, gunakan `[TABLE: sumber.docx#1 | Judul tabel]`. Skrip menolak membuat gambar/tabel buatan jika file asli tidak ditemukan).*
+*(Untuk menyalin tabel dari file Word lampiran, gunakan `[TABLE: sumber.docx#1 | Judul tabel]`. Baris blok LaTeX `$$ ... $$` juga otomatis dirender sebagai native Word Equation OMML. Skrip menolak membuat gambar/tabel buatan jika file asli tidak ditemukan).*
 
 ---
 

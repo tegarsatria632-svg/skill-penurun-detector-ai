@@ -16,7 +16,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from guardrails import normalize_numbering, sanitize_unicode
 
 _ITALIC_SPAN_RE = re.compile(r"\*([^*\n]+?)\*")
-_NUMBERED_ITEM_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
+_NUMBERED_ITEM_RE = re.compile(r"^\s*(\d+)\.\s+(.*)$")
 _HEADING_LINE_RE = re.compile(r"^(#{1,3})\s+(.*)$")
 _IMAGE_DIRECTIVE_RE = re.compile(r"^\[IMAGE:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]$", re.IGNORECASE)
 _TABLE_DIRECTIVE_RE = re.compile(r"^\[TABLE:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]$", re.IGNORECASE)
@@ -488,6 +488,77 @@ def _embed_user_table(
                 r.bold = True
 
 
+def _create_restarted_list_num_id(doc, style_name: str = "List Number") -> int | None:
+    """Create a fresh Word numbering instance starting at 1 based on the given list style."""
+    from docx.oxml import OxmlElement
+
+    if style_name not in doc.styles:
+        return None
+    style_elm = doc.styles[style_name].element
+    num_id_el = style_elm.find(f".//{_W_NS}numPr/{_W_NS}numId")
+    if num_id_el is None:
+        return None
+    base_num_id = num_id_el.attrib.get(f"{_W_NS}val")
+    if not base_num_id:
+        return None
+
+    try:
+        numbering_elm = doc.part.numbering_part.numbering_definitions._numbering
+    except Exception:
+        return None
+
+    abstract_id: str | None = None
+    max_num_id = 0
+    for num_el in numbering_elm.findall(f"{_W_NS}num"):
+        raw_id = num_el.attrib.get(f"{_W_NS}numId", "")
+        if raw_id.isdigit():
+            max_num_id = max(max_num_id, int(raw_id))
+        if raw_id == base_num_id:
+            abs_el = num_el.find(f"{_W_NS}abstractNumId")
+            if abs_el is not None:
+                abstract_id = abs_el.attrib.get(f"{_W_NS}val")
+
+    if abstract_id is None:
+        return None
+
+    next_num_id = max_num_id + 1
+    new_num = OxmlElement("w:num")
+    new_num.set(f"{_W_NS}numId", str(next_num_id))
+
+    abs_ref = OxmlElement("w:abstractNumId")
+    abs_ref.set(f"{_W_NS}val", str(abstract_id))
+    new_num.append(abs_ref)
+
+    lvl_override = OxmlElement("w:lvlOverride")
+    lvl_override.set(f"{_W_NS}ilvl", "0")
+    start_override = OxmlElement("w:startOverride")
+    start_override.set(f"{_W_NS}val", "1")
+    lvl_override.append(start_override)
+    new_num.append(lvl_override)
+
+    numbering_elm.append(new_num)
+    return next_num_id
+
+
+def _apply_list_num_id(paragraph, num_id: int) -> None:
+    """Bind a paragraph to a specific Word numbering instance so each list restarts at 1."""
+    from docx.oxml import OxmlElement
+
+    pPr = paragraph._p.get_or_add_pPr()
+    existing = pPr.find(f"{_W_NS}numPr")
+    if existing is not None:
+        pPr.remove(existing)
+
+    numPr = OxmlElement("w:numPr")
+    ilvl = OxmlElement("w:ilvl")
+    ilvl.set(f"{_W_NS}val", "0")
+    numId = OxmlElement("w:numId")
+    numId.set(f"{_W_NS}val", str(num_id))
+    numPr.append(ilvl)
+    numPr.append(numId)
+    pPr.append(numPr)
+
+
 def export_docx(
     text: str,
     output_path: Path,
@@ -538,6 +609,7 @@ def export_docx(
     blocks = [b.strip() for b in re.split(r"\n{2,}", prepped) if b.strip()]
     fig_seq = 0
     tbl_seq = 0
+    active_list_num_id: int | None = None
 
     for block in blocks:
         lines = [line.strip() for line in block.split("\n") if line.strip()]
@@ -553,6 +625,7 @@ def export_docx(
             for line in lines:
                 img_match = _IMAGE_DIRECTIVE_RE.match(line)
                 if img_match:
+                    active_list_num_id = None
                     fig_seq += 1
                     _embed_user_image(
                         doc,
@@ -565,6 +638,7 @@ def export_docx(
 
                 tbl_match = _TABLE_DIRECTIVE_RE.match(line)
                 if tbl_match:
+                    active_list_num_id = None
                     tbl_seq += 1
                     _embed_user_table(
                         doc,
@@ -575,21 +649,19 @@ def export_docx(
                     )
                     continue
 
-                level, cleaned_line = _clean_line_preserving_heading(line)
-                if level > 0 and template_path is not None:
-                    style_key = f"Heading {level}"
-                    p = doc.add_paragraph(
-                        style=style_key if style_key in doc.styles else None
-                    )
-                    _add_formatted_runs(p, cleaned_line)
-                    continue
-
-                num_match = _NUMBERED_ITEM_RE.match(cleaned_line)
+                num_match = _NUMBERED_ITEM_RE.match(line)
                 if num_match:
+                    item_num = int(num_match.group(1))
+                    cleaned_body, _ = sanitize_unicode(num_match.group(2).strip())
                     list_style = "List Number" if "List Number" in doc.styles else None
                     p = doc.add_paragraph(style=list_style)
+                    if list_style:
+                        if active_list_num_id is None or item_num == 1:
+                            active_list_num_id = _create_restarted_list_num_id(doc, list_style)
+                        if active_list_num_id is not None:
+                            _apply_list_num_id(p, active_list_num_id)
                     item_text = (
-                        num_match.group(1).strip() if list_style else cleaned_line
+                        cleaned_body if list_style else f"{item_num}. {cleaned_body}"
                     )
                     _add_formatted_runs(p, item_text, fallback_font_name, fallback_font_size_pt)
                     if template_path is None:
@@ -597,15 +669,28 @@ def export_docx(
                         p.paragraph_format.space_after = Pt(4)
                     elif direct_fmt:
                         _apply_direct_body_format(p, direct_fmt, is_list=True)
-                else:
-                    p = doc.add_paragraph()
-                    _add_formatted_runs(p, cleaned_line, fallback_font_name, fallback_font_size_pt)
-                    if template_path is None:
-                        p.paragraph_format.line_spacing = 1.5
-                        p.paragraph_format.space_after = Pt(6)
-                    elif direct_fmt:
-                        _apply_direct_body_format(p, direct_fmt, is_list=False)
+                    continue
+
+                level, cleaned_line = _clean_line_preserving_heading(line)
+                if level > 0 and template_path is not None:
+                    active_list_num_id = None
+                    style_key = f"Heading {level}"
+                    p = doc.add_paragraph(
+                        style=style_key if style_key in doc.styles else None
+                    )
+                    _add_formatted_runs(p, cleaned_line)
+                    continue
+
+                active_list_num_id = None
+                p = doc.add_paragraph()
+                _add_formatted_runs(p, cleaned_line, fallback_font_name, fallback_font_size_pt)
+                if template_path is None:
+                    p.paragraph_format.line_spacing = 1.5
+                    p.paragraph_format.space_after = Pt(6)
+                elif direct_fmt:
+                    _apply_direct_body_format(p, direct_fmt, is_list=False)
         else:
+            active_list_num_id = None
             joined_clean, _ = sanitize_unicode(" ".join(lines))
             p = doc.add_paragraph()
             _add_formatted_runs(p, joined_clean, fallback_font_name, fallback_font_size_pt)

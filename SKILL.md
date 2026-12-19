@@ -121,9 +121,10 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * Dilarang keras menyisipkan istilah teknis ke paragraf yang faktanya tidak menyebut istilah tersebut.
    * Dilarang menerjemahkan paksa istilah teknis disiplin ilmu yang sudah lazim digunakan dalam bahasa aslinya pada teks sumber.
    * Dilarang mengarang angka, sitasi, metode, atau batasan studi baru yang tidak ada di sumber.
-5. **Penomoran Wajib Berurut (`1.`, `2.`, `3.`):**
-   * Setiap blok daftar/langkah wajib ditulis pada baris terpisah (dipisahkan `\n`) memakai angka berurut `1. `, `2. `, `3. ` dengan satu spasi setelah titik.
+5. **Penomoran Wajib Berurut & Fitur Numbering Asli Word (`List Number`):**
+   * Setiap blok daftar/langkah wajib ditulis pada baris terpisah (dipisahkan `\n`) memakai angka berurut `1. `, `2. `, `3. ` dengan satu spasi setelah titik tanpa nomor lompat atau ganda.
    * Dilarang memakai bullet simbol (`-`, `*`, `•`, `▪`) dan dilarang menempelkan nomor dalam satu baris (`utama:1. ... selesai.2.`).
+   * **Saat membuat file Word (`.docx`):** setiap daftar bernomor **wajib menggunakan fitur Numbering bawaan Microsoft Word (`style List Number`)**, bukan mengetik angka manual sebagai teks biasa, dan **setiap blok daftar baru wajib dimulai ulang dari `1., 2., 3.`** secara berurut (memakai instans `numId` + `startOverride` terpisah agar tidak melanjutkan nomor dari daftar sebelumnya).
    * Jika teks sumber tidak berisi daftar, tulis sebagai paragraf prosa normal.
 6. **Kepatuhan EYD V Lintas Bidang & Kebersihan Karakter (Prinsip Universal):**
    * Berlaku umum untuk seluruh istilah asing/Latin non-KBBI di disiplin ilmu apa pun tanpa daftar kosakata tertutup.
@@ -150,5 +151,5 @@ Jika berjalan di antarmuka chat tanpa terminal (seperti Gemini Gems, Claude Web,
 1. **Integritas Data & Sitasi:** Seluruh angka, tanda persen rapat tanpa spasi, dimensi/satuan ukur, jumlah sampel, label tabel/gambar, dan sitasi 100% identik dengan sumber.
 2. **Nol Halusinasi:** Tidak ada istilah teknis yang diselipkan ke paragraf yang tidak menyebutnya, dan tidak ada fakta/batasan baru yang dikarang.
 3. **Nol Klise & Simbol Aneh:** Tidak ada *"Pada/Di era..."*, *"Secara keseluruhan,"*, *"tidak hanya... tetapi juga"*, em-dash, en-dash, bullet simbol, atau bintang Markdown mentah yang rusak.
-4. **Penomoran & EYD V:** Daftar memakai `1., 2., 3.` di baris terpisah; istilah asing konsisten miring; imbuhan + kata asing dipisah tanda hubung.
+4. **Penomoran & EYD V:** Daftar memakai `1., 2., 3.` berurut di baris terpisah (pada `.docx` wajib fitur Numbering asli Word `List Number` dan mulai ulang dari `1.` tiap blok daftar baru); istilah asing konsisten miring; imbuhan + kata asing dipisah tanda hubung.
 5. **Format Keluaran Bersih:** Tampilkan langsung teks hasil suntingan yang siap salin ke Word/Google Docs tanpa pengantar basa-basi.

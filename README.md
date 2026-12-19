@@ -335,6 +335,16 @@ python scripts/export_docx.py --input final.txt --output hasil-final.docx --titl
 python scripts/export_docx.py --input final.txt --output hasil-final.txt
 ```
 
+**Menyematkan Gambar & Tabel Asli Pengguna dengan Word `Insert Caption` (`SEQ`):**
+Di dalam file teks masukan untuk `export_docx.py`, cantumkan baris direktif berikut agar gambar/tabel asli lampiran pengguna tersemat langsung dengan caption otomatis Microsoft Word (style `Caption` + field `SEQ Gambar` / `SEQ Tabel`):
+
+```text
+[TABLE: path/ke/tabel-asli.csv | Ringkasan hasil pengukuran]
+
+[IMAGE: path/ke/gambar-asli.png | Grafik perbandingan hasil uji]
+```
+*(Untuk menyalin tabel dari file Word lampiran, gunakan `[TABLE: sumber.docx#1 | Judul tabel]`. Skrip menolak membuat gambar/tabel buatan jika file asli tidak ditemukan).*
+
 ---
 
 ## Prasyarat, Batasan, & Pengecualian

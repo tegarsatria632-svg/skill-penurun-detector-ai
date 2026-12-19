@@ -2,6 +2,7 @@
 """Inspect .docx templates and export academic text preserving template layout, native italics, and List Number."""
 
 import argparse
+import csv
 import json
 import re
 import sys
@@ -17,7 +18,10 @@ from guardrails import normalize_numbering, sanitize_unicode
 _ITALIC_SPAN_RE = re.compile(r"\*([^*\n]+?)\*")
 _NUMBERED_ITEM_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
 _HEADING_LINE_RE = re.compile(r"^(#{1,3})\s+(.*)$")
+_IMAGE_DIRECTIVE_RE = re.compile(r"^\[IMAGE:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]$", re.IGNORECASE)
+_TABLE_DIRECTIVE_RE = re.compile(r"^\[TABLE:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]$", re.IGNORECASE)
 _W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+_XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 
 # Detect written per-section constraints inside template body text (word counts, keywords, citation styles, captions).
 _CONSTRAINT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -312,11 +316,184 @@ def _clean_line_preserving_heading(line: str) -> tuple[int, str]:
     return 0, cleaned_body
 
 
+def _ensure_caption_style(doc) -> str:
+    """Return Word's built-in 'Caption' style name, creating it if absent in a custom template."""
+    from docx.enum.style import WD_STYLE_TYPE
+    from docx.shared import Pt
+
+    if "Caption" in doc.styles:
+        return "Caption"
+    style = doc.styles.add_style("Caption", WD_STYLE_TYPE.PARAGRAPH)
+    style.font.name = doc.styles["Normal"].font.name or "Times New Roman"
+    style.font.size = Pt(10)
+    return "Caption"
+
+
+def add_word_insert_caption(
+    doc,
+    label: str,
+    caption_text: str,
+    seq_num: int,
+    centered: bool = False,
+) -> None:
+    """Create a genuine Microsoft Word Insert Caption paragraph using OOXML SEQ field + Caption style."""
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+
+    style_name = _ensure_caption_style(doc)
+    p = doc.add_paragraph(style=style_name)
+    if centered and p.alignment is None and doc.styles[style_name].paragraph_format.alignment is None:
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+    p.add_run(f"{label} ")
+
+    # Genuine Word OOXML SEQ field: { SEQ Gambar \* ARABIC } or { SEQ Tabel \* ARABIC }
+    r_begin = OxmlElement("w:r")
+    fld_begin = OxmlElement("w:fldChar")
+    fld_begin.set(f"{_W_NS}fldCharType", "begin")
+    r_begin.append(fld_begin)
+    p._p.append(r_begin)
+
+    r_instr = OxmlElement("w:r")
+    instr = OxmlElement("w:instrText")
+    instr.set(_XML_SPACE, "preserve")
+    instr.text = f" SEQ {label} \\* ARABIC "
+    r_instr.append(instr)
+    p._p.append(r_instr)
+
+    r_sep = OxmlElement("w:r")
+    fld_sep = OxmlElement("w:fldChar")
+    fld_sep.set(f"{_W_NS}fldCharType", "separate")
+    r_sep.append(fld_sep)
+    p._p.append(r_sep)
+
+    r_val = OxmlElement("w:r")
+    t_val = OxmlElement("w:t")
+    t_val.text = str(seq_num)
+    r_val.append(t_val)
+    p._p.append(r_val)
+
+    r_end = OxmlElement("w:r")
+    fld_end = OxmlElement("w:fldChar")
+    fld_end.set(f"{_W_NS}fldCharType", "end")
+    r_end.append(fld_end)
+    p._p.append(r_end)
+
+    clean_cap = caption_text.strip()
+    if clean_cap:
+        _add_formatted_runs(p, f". {clean_cap}")
+
+
+def _embed_user_image(
+    doc,
+    image_ref: str,
+    caption_text: str,
+    seq_num: int,
+    base_dir: Path | None = None,
+) -> None:
+    """Embed a real user-supplied image file verbatim (never fabricated) with Word Insert Caption below."""
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.shared import Inches
+
+    img_path = Path(image_ref.strip())
+    if not img_path.is_absolute() and base_dir is not None:
+        candidate = base_dir / img_path
+        if candidate.exists():
+            img_path = candidate
+    if not img_path.exists() or not img_path.is_file():
+        raise FileNotFoundError(
+            f"File gambar asli pengguna tidak ditemukan: {img_path}. "
+            "Dilarang mengarang gambar; pastikan path file gambar lampiran benar."
+        )
+
+    sec = doc.sections[0]
+    printable_emu = int(sec.page_width - sec.left_margin - sec.right_margin)
+    max_width = int(printable_emu * 0.85) if printable_emu > 0 else Inches(5.0)
+
+    p_img = doc.add_paragraph()
+    p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_img.paragraph_format.first_line_indent = 0
+    run_img = p_img.add_run()
+    run_img.add_picture(str(img_path), width=max_width)
+
+    add_word_insert_caption(doc, "Gambar", caption_text, seq_num, centered=True)
+
+
+def _read_user_table_rows(table_ref: str, base_dir: Path | None = None) -> list[list[str]]:
+    """Read verbatim rows from a user-attached .csv or .docx table without altering values."""
+    from docx import Document
+
+    raw_ref = table_ref.strip()
+    table_idx = 1
+    if "#" in raw_ref:
+        raw_path, raw_idx = raw_ref.rsplit("#", 1)
+        if raw_idx.isdigit():
+            table_idx = max(1, int(raw_idx))
+            raw_ref = raw_path
+
+    tbl_path = Path(raw_ref)
+    if not tbl_path.is_absolute() and base_dir is not None:
+        candidate = base_dir / tbl_path
+        if candidate.exists():
+            tbl_path = candidate
+    if not tbl_path.exists() or not tbl_path.is_file():
+        raise FileNotFoundError(
+            f"File tabel asli pengguna tidak ditemukan: {tbl_path}. "
+            "Dilarang mengarang data tabel; pastikan path file tabel lampiran benar."
+        )
+
+    ext = tbl_path.suffix.lower()
+    if ext == ".csv":
+        with open(tbl_path, "r", encoding="utf-8-sig", newline="") as fh:
+            rows = [list(row) for row in csv.reader(fh) if any(cell.strip() for cell in row)]
+        if not rows:
+            raise ValueError(f"File tabel .csv kosong: {tbl_path}")
+        return rows
+
+    if ext == ".docx":
+        src_doc = Document(str(tbl_path))
+        if table_idx > len(src_doc.tables):
+            raise ValueError(f"Tabel ke-{table_idx} tidak ditemukan pada {tbl_path} (tersedia {len(src_doc.tables)}).")
+        src_tbl = src_doc.tables[table_idx - 1]
+        return [[cell.text.strip() for cell in row.cells] for row in src_tbl.rows]
+
+    raise ValueError(f"Format file tabel tidak didukung ({ext}). Gunakan .csv atau .docx.")
+
+
+def _embed_user_table(
+    doc,
+    table_ref: str,
+    caption_text: str,
+    seq_num: int,
+    base_dir: Path | None = None,
+) -> None:
+    """Embed a real user-supplied table verbatim with Word Insert Caption above the table."""
+    rows = _read_user_table_rows(table_ref, base_dir=base_dir)
+    add_word_insert_caption(doc, "Tabel", caption_text, seq_num, centered=False)
+
+    num_cols = max(len(r) for r in rows)
+    word_tbl = doc.add_table(rows=len(rows), cols=num_cols)
+    if "Table Grid" in doc.styles:
+        word_tbl.style = "Table Grid"
+
+    for r_idx, row_vals in enumerate(rows):
+        for c_idx in range(num_cols):
+            val = row_vals[c_idx] if c_idx < len(row_vals) else ""
+            cell = word_tbl.cell(r_idx, c_idx)
+            cell.text = ""
+            p = cell.paragraphs[0]
+            p.paragraph_format.first_line_indent = 0
+            r = p.add_run(val)
+            if r_idx == 0:
+                r.bold = True
+
+
 def export_docx(
     text: str,
     output_path: Path,
     title: str = "Hasil Suntingan Akademik",
     template_path: Path | None = None,
+    asset_base_dir: Path | None = None,
 ) -> dict[str, Any] | None:
     try:
         from docx import Document
@@ -359,13 +536,45 @@ def export_docx(
 
     prepped = normalize_numbering(text.replace("\r\n", "\n"))
     blocks = [b.strip() for b in re.split(r"\n{2,}", prepped) if b.strip()]
+    fig_seq = 0
+    tbl_seq = 0
 
     for block in blocks:
         lines = [line.strip() for line in block.split("\n") if line.strip()]
-        has_numbered = any(_NUMBERED_ITEM_RE.match(line) for line in lines)
+        has_special = any(
+            _NUMBERED_ITEM_RE.match(line)
+            or _HEADING_LINE_RE.match(line)
+            or _IMAGE_DIRECTIVE_RE.match(line)
+            or _TABLE_DIRECTIVE_RE.match(line)
+            for line in lines
+        )
 
-        if has_numbered or any(_HEADING_LINE_RE.match(line) for line in lines):
+        if has_special:
             for line in lines:
+                img_match = _IMAGE_DIRECTIVE_RE.match(line)
+                if img_match:
+                    fig_seq += 1
+                    _embed_user_image(
+                        doc,
+                        img_match.group(1),
+                        img_match.group(2) or "",
+                        fig_seq,
+                        base_dir=asset_base_dir,
+                    )
+                    continue
+
+                tbl_match = _TABLE_DIRECTIVE_RE.match(line)
+                if tbl_match:
+                    tbl_seq += 1
+                    _embed_user_table(
+                        doc,
+                        tbl_match.group(1),
+                        tbl_match.group(2) or "",
+                        tbl_seq,
+                        base_dir=asset_base_dir,
+                    )
+                    continue
+
                 level, cleaned_line = _clean_line_preserving_heading(line)
                 if level > 0 and template_path is not None:
                     style_key = f"Heading {level}"
@@ -452,7 +661,13 @@ def main() -> int:
     if out_path.suffix.lower() == ".txt":
         export_txt(text, out_path)
     else:
-        spec = export_docx(text, out_path, title=args.title, template_path=template_path)
+        spec = export_docx(
+            text,
+            out_path,
+            title=args.title,
+            template_path=template_path,
+            asset_base_dir=Path(args.input).resolve().parent,
+        )
         if spec is not None:
             p = spec["page"]
             m = p["margins_cm"]

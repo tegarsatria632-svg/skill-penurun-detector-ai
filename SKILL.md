@@ -54,6 +54,24 @@ Jika pengguna melampirkan template file atau pedoman penulisan:
 
 ---
 
+## Aturan Lampiran Tabel/Gambar, Anti-Halusinasi, & Wajib Insert Caption Word
+
+1. **Anti-Halusinasi Saat Membaca Lampiran Tabel & Gambar (`.png`, `.jpg`, `.pdf`, `.xlsx`, `.csv`, tabel `.docx`):**
+   * **Dilarang menebak isi yang buram atau terpotong:** Jika angka sumbu grafik, label legenda, nilai sel tabel, atau tulisan pada gambar tidak terbaca jelas, wajib hentikan asumsi dan minta konfirmasi pengguna.
+   * **Presisi baris & kolom:** Baca nilai tabel persis pada pasangan baris dan kolom aslinya; dilarang menggeser sel, membulatkan angka tanpa izin, atau menambahkan baris/kolom fiktif.
+   * **Deskripsi setia pada lampiran:** Hanya uraikan elemen visual, tren, atau besaran yang benar-benar tampak pada gambar/tabel lampiran tanpa mengarang sebab-akibat atau nilai statistik tambahan.
+2. **Dilarang Membuat/Mengarang Gambar atau Tabel Sendiri Saat Ekspor Word (`.docx`):**
+   * Saat pengguna meminta menyusun file Word siap unduh yang memuat gambar atau tabel, **wajib gunakan file gambar asli dan data tabel asli yang dilampirkan pengguna**.
+   * Dilarang keras menggambar ulang grafik/gambar buatan sendiri (misal memakai matplotlib/AI image generator) atau membuat tabel fiktif sebagai pengganti lampiran pengguna. Jika file gambar/tabel belum dilampirkan, cantumkan penanda eksplisit `[LAMPIRKAN GAMBAR/TABEL ASLI PENGGUNA DI SINI]`.
+3. **Caption Wajib Menggunakan Fitur Word `Insert Caption` (Field `SEQ` Asli + Style `Caption`):**
+   * Seluruh keterangan gambar dan tabel pada dokumen `.docx` wajib dibuat memakai **style `Caption` dan field OOXML `SEQ Gambar \* ARABIC` / `SEQ Tabel \* ARABIC`** (bukan teks ketik manual biasa), agar otomatis terhubung dengan *Table of Figures* / Daftar Gambar dan Daftar Tabel di Microsoft Word.
+   * Posisi caption mengikuti aturan template (bawaan ilmiah: caption tabel diletakkan di **atas** tabel, caption gambar di **bawah** gambar).
+   * Saat mengekspor dengan `scripts/export_docx.py`, gunakan direktif berikut agar gambar/tabel asli pengguna tersemat langsung dengan Word `Insert Caption` asli:
+     * Gambar asli: `[IMAGE: path/ke/gambar-pengguna.png | Keterangan gambar]`
+     * Tabel asli (`.csv` atau `.docx`): `[TABLE: path/ke/tabel-pengguna.csv | Keterangan tabel]`
+
+---
+
 ## Mode Eksekusi
 
 Jika pengguna tidak menyebut mode secara eksplisit, gunakan **`Deep Anti-Detect (3-Pass)`** sebagai bawaan:

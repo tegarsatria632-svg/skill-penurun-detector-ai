@@ -322,7 +322,7 @@ python scripts/guardrails.py --source asli.txt --input draf.txt --json
 ### 3. Ekspor ke Microsoft Word (`.docx`) Mengikuti Template atau Default
 
 ```bash
-# Analisis spesifikasi template .docx pengguna terlebih dahulu (ukuran kertas, margin, kolom, font, spasi)
+# Analisis format fisik sekaligus kerangka bagian, tabel, dan aturan isi template .docx pengguna
 python scripts/export_docx.py --inspect-template template-kampus.docx
 
 # Ekspor ke Word (.docx) dengan menerapkan langsung ukuran kertas, margin, kolom, styles, & header/footer dari template pengguna

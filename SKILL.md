@@ -26,26 +26,31 @@ Berlaku lintas semua disiplin ilmu (Ilmu Komputer, Kedokteran, Epidemiologi, Huk
 
 ---
 
-## Aturan Analisis & Penerapan Template Dokumen (Wajib Bila Pengguna Mengirim Template)
+## Aturan Analisis & Penerapan Template Dokumen (Format Fisik + Aturan Isi per Bagian)
 
 Jika pengguna melampirkan template file atau pedoman penulisan:
 
-1. **Inspeksi Template Terlebih Dahulu (Jangan Langsung Menulis dengan Format Default):**
+1. **Inspeksi Menyeluruh Sebelum Menulis (Format Fisik & Ketentuan Isi):**
    * Untuk template `.docx` di lingkungan berterminal, jalankan dulu:
      ```bash
      python scripts/export_docx.py --inspect-template path/ke/template.docx
      ```
-   * Ekstrak dan catat seluruh spesifikasi aktual dari template:
+   * Ekstrak dan patuhi seluruh spesifikasi **format fisik** dari template:
      * **Halaman & Tata Letak:** ukuran kertas (A4, Letter, B5, dsb.), orientasi (portrait/landscape), margin atas/bawah/kiri/kanan, jumlah kolom (1 atau 2 kolom), serta *header/footer* dan penomoran halaman.
      * **Tipografi per Elemen:** jenis huruf (*font family*), ukuran huruf (*font size*), tebal/miring, dan kapitalisasi untuk Judul, Bab/Heading 1, Subbab/Heading 2-3, Teks Isi (*Body*), Abstrak, Keterangan Tabel/Gambar (*Caption*), Catatan Kaki, dan Daftar Pustaka.
-     * **Paragraf & Struktur:** spasi antarbaris (*line spacing*), jarak sebelum/sesudah paragraf (*space before/after*), perataan teks (*justify*/kiri/tengah), indentasi baris pertama, urutan bagian/bab, pola penomoran bab/subbab, serta gaya sitasi & daftar pustaka.
+     * **Paragraf:** spasi antarbaris (*line spacing*), jarak sebelum/sesudah paragraf (*space before/after*), perataan teks (*justify*/kiri/tengah), serta indentasi baris pertama.
+   * Baca dan patuhi seluruh **aturan isi per bagian** yang tertulis di dalam template:
+     * **Struktur & Nama Bagian Wajib:** ikuti persis urutan bab/bagian dan pola penomoran bab/subbab pada template; jangan melompati atau mengganti nama bagian wajib template.
+     * **Batasan Kuantitatif & Metadata:** patuhi batas jumlah kata/karakter (judul, abstrak, atau tiap bagian bila diatur), jumlah serta format kata kunci, format metadata (judul dwibahasa, nama penulis, afiliasi, surel), dan minimal jumlah rujukan bila dipersyaratkan.
+     * **Komponen Substansi per Bagian:** pastikan isi tiap bab/subbab memenuhi butir substansi yang diminta oleh teks petunjuk pada bagian tersebut di dalam template.
+     * **Keterangan Tabel/Gambar & Sitasi:** ikuti posisi dan format *caption* tabel/gambar (misalnya keterangan tabel di atas, keterangan gambar di bawah) serta gaya sitasi dan daftar pustaka yang ditetapkan template.
 2. **Terapkan Secara Nyata Saat Membuat File:**
    * Saat mengekspor ke Word (`.docx`), wajib meneruskan flag `--template` agar file keluaran mewarisi langsung ukuran kertas, margin, *styles*, *header/footer*, dan kolom dari template pengguna (bukan memakai format default generik):
      ```bash
      python scripts/export_docx.py --input final.txt --template path/ke/template.docx --output hasil-sesuai-template.docx
      ```
-   * Jika template berupa `.pdf`, `.tex`, atau teks pedoman format, bangun dokumen keluaran mengikuti angka ukuran kertas, margin, jenis/ukuran huruf, spasi, perataan, dan struktur bab yang telah dianalisis secara presisi.
-   * Cantumkan ringkasan singkat parameter template yang terdeteksi dan diterapkan agar pengguna dapat memverifikasi kecocokannya. Jika ada parameter yang ambigu atau tidak tercantum pada template, tanyakan atau catat secara transparan tanpa menebak diam-diam.
+   * Bersihkan seluruh teks petunjuk/contoh bawaan template agar tidak tertinggal di file akhir. Jika ada bagian wajib yang datanya belum diberikan pengguna (misalnya afiliasi, data uji, atau referensi), beri penanda jelas untuk dilengkapi pengguna tanpa mengarang data fiktif.
+   * Cantumkan ringkasan singkat kecocokan format fisik dan aturan isi per bagian yang diterapkan agar pengguna dapat memverifikasinya. Jika ada aturan yang ambigu pada template, tanyakan atau catat secara transparan.
 
 ---
 

@@ -19,6 +19,17 @@ _NUMBERED_ITEM_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
 _HEADING_LINE_RE = re.compile(r"^(#{1,3})\s+(.*)$")
 _W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
+# Detect written per-section constraints inside template body text (word counts, keywords, citation styles, captions).
+_CONSTRAINT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("batas_kata", re.compile(r"(?:maksimal|maks\.?|minimal|min\.?|antara|terdiri atas|sebanyak)?\s*\d+(?:\s*(?:-|s\.?d\.?|sampai|hingga)\s*\d+)?\s+kata(?:\s+kunci)?", re.IGNORECASE)),
+    ("batas_referensi", re.compile(r"(?:minimal|maksimal|sedikitnya)?\s*\d+\s+(?:referensi|pustaka|sumber|rujukan)", re.IGNORECASE)),
+    ("gaya_sitasi", re.compile(r"\b(?:APA(?:\s+\d+(?:th|ed)?)?|IEEE|Vancouver|Chicago|Harvard|MLA|Mendeley|Zotero)\b", re.IGNORECASE)),
+    ("aturan_caption", re.compile(r"(?:judul|keterangan)\s+(?:tabel|gambar)\s+[^.\n]{3,80}", re.IGNORECASE)),
+]
+_SECTION_HEADER_HEURISTIC_RE = re.compile(
+    r"^(?:BAB\s+[IVX0-9]+|[IVX]+\.\s+[A-Z]|\d+(?:\.\d+)*\.?\s+[A-Z]|ABSTRAK|ABSTRACT|PENDAHULUAN|METODE|METODOLOGI|HASIL|PEMBAHASAN|SIMPULAN|KESIMPULAN|SARAN|UCAPAN TERIMA KASIH|DAFTAR PUSTAKA|REFERENSI)\b"
+)
+
 
 def _emu_to_cm(val) -> float | None:
     if val is None:
@@ -79,8 +90,89 @@ def _detect_body_fallback(doc) -> dict[str, Any]:
     return info
 
 
+def _extract_sections_and_constraints(doc) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, str]]]:
+    """Extract ordered section outline, per-section template instructions, table layouts, and written constraints."""
+    sections_outline: list[dict[str, Any]] = []
+    constraints: list[dict[str, str]] = []
+    seen_constraints: set[tuple[str, str]] = set()
+
+    current_section: dict[str, Any] = {
+        "heading": "(Bagian Awal / Metadata)",
+        "style": "Normal",
+        "instructions_preview": [],
+    }
+
+    for p in doc.paragraphs:
+        raw = (p.text or "").strip()
+        if not raw:
+            continue
+        style_name = p.style.name if p.style else "Normal"
+        low_style = style_name.lower()
+
+        # Scan every paragraph for explicit quantitative/editorial constraints written by template authors.
+        for c_type, rgx in _CONSTRAINT_PATTERNS:
+            for match in rgx.finditer(raw):
+                snippet = match.group(0).strip()
+                key = (c_type, snippet.lower())
+                if key not in seen_constraints:
+                    seen_constraints.add(key)
+                    constraints.append({
+                        "type": c_type,
+                        "section": current_section["heading"],
+                        "rule_excerpt": snippet,
+                    })
+
+        is_heading = (
+            "heading" in low_style
+            or "title" in low_style
+            or "subtitle" in low_style
+            or (len(raw.split()) <= 10 and bool(_SECTION_HEADER_HEURISTIC_RE.match(raw)))
+        )
+
+        if is_heading:
+            if current_section["instructions_preview"] or current_section["heading"] != "(Bagian Awal / Metadata)":
+                sections_outline.append(current_section)
+            run_font = None
+            run_size = None
+            for run in p.runs:
+                if run.text and run.text.strip():
+                    run_font = run.font.name
+                    run_size = _pt_val(run.font.size)
+                    break
+            current_section = {
+                "heading": raw,
+                "style": style_name,
+                "font_name": run_font or (p.style.font.name if p.style else None),
+                "font_size_pt": run_size or (_pt_val(p.style.font.size) if p.style else None),
+                "alignment": _alignment_name(p.alignment or (p.style.paragraph_format.alignment if p.style else None)),
+                "instructions_preview": [],
+            }
+        else:
+            if len(current_section["instructions_preview"]) < 4:
+                current_section["instructions_preview"].append(raw[:240])
+
+    if current_section["instructions_preview"] or current_section["heading"] != "(Bagian Awal / Metadata)":
+        sections_outline.append(current_section)
+
+    tables_structure: list[dict[str, Any]] = []
+    for idx, tbl in enumerate(doc.tables, start=1):
+        rows_cnt = len(tbl.rows)
+        cols_cnt = len(tbl.columns) if rows_cnt else 0
+        preview_rows: list[list[str]] = []
+        for row in tbl.rows[:3]:
+            preview_rows.append([cell.text.strip()[:80] for cell in row.cells])
+        tables_structure.append({
+            "table_index": idx,
+            "rows": rows_cnt,
+            "cols": cols_cnt,
+            "preview_rows": preview_rows,
+        })
+
+    return sections_outline, tables_structure, constraints
+
+
 def inspect_docx_template(template_path: Path) -> dict[str, Any]:
-    """Extract actual page size, margins, columns, headers/footers, and typography from a .docx template."""
+    """Extract actual page size, margins, columns, typography, section outline, tables, and content rules."""
     try:
         from docx import Document
     except ImportError as exc:
@@ -93,6 +185,7 @@ def inspect_docx_template(template_path: Path) -> dict[str, Any]:
     normal = doc.styles["Normal"]
     normal_pf = normal.paragraph_format
     body_fallback = _detect_body_fallback(doc)
+    sections_outline, tables_structure, detected_constraints = _extract_sections_and_constraints(doc)
 
     heading_styles: dict[str, Any] = {}
     for level in ("Heading 1", "Heading 2", "Heading 3"):
@@ -141,6 +234,9 @@ def inspect_docx_template(template_path: Path) -> dict[str, Any]:
         },
         "heading_styles": heading_styles,
         "body_direct_overrides": body_fallback,
+        "sections_outline": sections_outline,
+        "tables_structure": tables_structure,
+        "detected_content_constraints": detected_constraints,
     }
 
 

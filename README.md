@@ -12,7 +12,7 @@ Skill ini bekerja sejak kata pertama, baik saat **menulis naskah baru dari awal*
 2. **Saat Menyunting Teks (3-Pass Pipeline):**
    * **Pass 1 (Fact Distillation):** Membongkar teks sumber menjadi catatan fakta atomik ringkas, membuang gaya bahasa asli, pembuka klise, transisi/penutup kosong, serta kalimat rangkuman template, sambil menjaga 100% angka, satuan, jumlah sampel, label tabel/gambar, dan sitasi.
    * **Pass 2 (Human-Cadence Reconstruction):** Menulis ulang naskah dari nol hanya dari catatan fakta Pass 1 dengan pembalikan urutan informasi intra-paragraf, pemadatan paragraf bukti/metrik (2-3 kalimat) dan paragraf penutup (maksimal 2 kalimat lugas), variasi panjang kalimat (*Burstiness SD >= 5.5*, *Trigram Overlap < 30%*), penomoran berurut (`1., 2., 3.`), kepatuhan EYD V, dan anti-halusinasi istilah.
-   * **Pass 3 (Deterministic Guardrails):** Validasi dan pembersihan otomatis karakter Unicode tersembunyi, tanda baca ASCII, spasi persen, baris baru penomoran, konsistensi imbuhan + kata asing EYD V, cetak miring utuh tanpa memotong frasa ber-hyphen, serta ekspor Microsoft Word (`.docx`) dengan *italic* asli dan `List Number`.
+   * **Pass 3 (Deterministic Guardrails & Template Compliance):** Validasi dan pembersihan otomatis karakter Unicode tersembunyi, tanda baca ASCII, spasi persen, baris baru penomoran, konsistensi imbuhan + kata asing EYD V, cetak miring utuh tanpa memotong frasa ber-hyphen, serta inspeksi & ekspor Microsoft Word (`.docx`) yang mewarisi langsung spesifikasi template pengguna (ukuran kertas, margin, kolom, jenis/ukuran font, spasi, header/footer) beserta *italic* asli dan `List Number`.
 
 ---
 
@@ -319,10 +319,16 @@ python scripts/guardrails.py --source asli.txt --input draf.txt --json
 * `hallucinated`: Jumlah istilah terkunci yang tersisip berlebihan dibanding teks sumber (target `0`).
 * `retry`: `True` jika disarankan mengulang Pass 2 agar *burstiness* atau perubahan struktur lebih tinggi.
 
-### 3. Ekspor ke Microsoft Word (`.docx`) atau Teks Polos (`.txt`)
+### 3. Ekspor ke Microsoft Word (`.docx`) Mengikuti Template atau Default
 
 ```bash
-# Ekspor ke Word (.docx) dengan Times New Roman 12pt, spasi 1.5, italic asli tanpa '*', dan List Number asli
+# Analisis spesifikasi template .docx pengguna terlebih dahulu (ukuran kertas, margin, kolom, font, spasi)
+python scripts/export_docx.py --inspect-template template-kampus.docx
+
+# Ekspor ke Word (.docx) dengan menerapkan langsung ukuran kertas, margin, kolom, styles, & header/footer dari template pengguna
+python scripts/export_docx.py --input final.txt --template template-kampus.docx --output hasil-sesuai-template.docx
+
+# Ekspor ke Word (.docx) tanpa template (default Times New Roman 12pt, spasi 1.5, margin 2.54 cm, italic asli, List Number)
 python scripts/export_docx.py --input final.txt --output hasil-final.docx --title "Bab IV Hasil dan Pembahasan"
 
 # Ekspor ke teks polos (.txt) 100% bebas tanda bintang Markdown

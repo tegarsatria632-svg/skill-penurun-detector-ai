@@ -126,11 +126,11 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * Dilarang memakai bullet simbol (`-`, `*`, `•`, `▪`) dan dilarang menempelkan nomor dalam satu baris (`utama:1. ... selesai.2.`).
    * **Saat membuat file Word (`.docx`):** setiap daftar bernomor **wajib menggunakan fitur Numbering bawaan Microsoft Word (`style List Number`)**, bukan mengetik angka manual sebagai teks biasa, dan **setiap blok daftar baru wajib dimulai ulang dari `1., 2., 3.`** secara berurut (memakai instans `numId` + `startOverride` terpisah agar tidak melanjutkan nomor dari daftar sebelumnya).
    * Jika teks sumber tidak berisi daftar, tulis sebagai paragraf prosa normal.
-6. **Kepatuhan EYD V Lintas Bidang & Kebersihan Karakter (Prinsip Universal):**
+6. **Kepatuhan EYD V Lintas Bidang, Huruf Kapital Singkatan, & Larangan Simbol (Prinsip Universal):**
    * Berlaku umum untuk seluruh istilah asing/Latin non-KBBI di disiplin ilmu apa pun tanpa daftar kosakata tertutup.
-   * Miringkan secara konsisten dan utuh setiap istilah asing/Latin yang belum diserap KBBI, termasuk frasa multi-kata dan kata majemuk ber-hyphen, tanpa memotong sebagian frasanya.
-   * Pisahkan imbuhan atau bentuk terikat Bahasa Indonesia yang melekat pada unsur asing dengan tanda hubung ASCII `-` dan miringkan hanya unsur asingnya. Tulis tegak untuk kata serapan yang sudah baku di KBBI, singkatan kapital penuh, serta label `Tabel`/`Gambar`.
-   * Gunakan hanya tanda baca ASCII standar (`-`, `"`, `'`, huruf `x` kecil untuk dimensi/resolusi, tanda persen rapat tanpa spasi). Dilarang memakai tanda pisah panjang (em-dash/en-dash), simbol kali Unicode, kutip lengkung, heading `#`, bold `**`, bullet simbol, atau bintang bertumpuk.
+   * **Bahasa asing wajib miring (*italic*):** Miringkan secara konsisten dan utuh setiap istilah asing/Latin yang belum diserap KBBI, termasuk frasa multi-kata dan kata majemuk ber-hyphen, tanpa memotong sebagian frasanya. Pisahkan imbuhan atau bentuk terikat Bahasa Indonesia yang melekat pada unsur asing dengan tanda hubung ASCII `-` dan miringkan hanya unsur asingnya.
+   * **Singkatan wajib huruf kapital penuh & tegak:** Setiap singkatan yang dibentuk dari huruf awal kata (nama lembaga, organisasi, dokumen resmi, maupun istilah teknis) wajib ditulis dengan **huruf kapital penuh tanpa titik dan tetap tegak** sesuai kaidah EYD V (kecuali satuan baku SI atau notasi resmi yang ditetapkan EYD V). Tulis tegak pula untuk kata serapan yang sudah baku di KBBI serta label `Tabel`/`Gambar`.
+   * **Larangan simbol apa pun di luar tanda baca baku EYD V:** Hanya izinkan tanda baca ASCII baku EYD V (`.`, `,`, `;`, `:`, `?`, `!`, `(`, `)`, `"`, `'`, `-`, huruf `x` kecil untuk dimensi/resolusi, tanda `%` rapat tanpa spasi, serta notasi satuan/persamaan/sitasi resmi yang memang berasal dari data sumber). **Dilarang keras** memakai emoji, ikon, panah (`->`, `=>`, panah Unicode), centang/silang, garis dekoratif (`---`, `===`), ampersand (`&`) di luar format sitasi baku (tulis `dan`), tilde (`~`), tanda pisah panjang (em-dash/en-dash), simbol kali Unicode, kutip lengkung, heading `#`, bold `**`, bullet simbol, atau bintang bertumpuk.
 
 ### Pass 3: Deterministic Guardrails & Quality Gate
 
@@ -150,6 +150,6 @@ Jika berjalan di antarmuka chat tanpa terminal (seperti Gemini Gems, Claude Web,
 
 1. **Integritas Data & Sitasi:** Seluruh angka, tanda persen rapat tanpa spasi, dimensi/satuan ukur, jumlah sampel, label tabel/gambar, dan sitasi 100% identik dengan sumber.
 2. **Nol Halusinasi:** Tidak ada istilah teknis yang diselipkan ke paragraf yang tidak menyebutnya, dan tidak ada fakta/batasan baru yang dikarang.
-3. **Nol Klise & Simbol Aneh:** Tidak ada *"Pada/Di era..."*, *"Secara keseluruhan,"*, *"tidak hanya... tetapi juga"*, em-dash, en-dash, bullet simbol, atau bintang Markdown mentah yang rusak.
-4. **Penomoran & EYD V:** Daftar memakai `1., 2., 3.` berurut di baris terpisah (pada `.docx` wajib fitur Numbering asli Word `List Number` dan mulai ulang dari `1.` tiap blok daftar baru); istilah asing konsisten miring; imbuhan + kata asing dipisah tanda hubung.
+3. **Nol Klise & Nol Simbol Non-Baku:** Tidak ada *"Pada/Di era..."*, *"Secara keseluruhan,"*, *"tidak hanya... tetapi juga"*, emoji, ikon, panah, centang/silang, garis dekoratif, ampersand di luar sitasi, em-dash, en-dash, bullet simbol, atau bintang Markdown mentah yang rusak.
+4. **Penomoran, Singkatan Kapital, & EYD V:** Daftar memakai `1., 2., 3.` berurut di baris terpisah (pada `.docx` wajib fitur Numbering asli Word `List Number` dan mulai ulang dari `1.` tiap blok daftar baru); istilah asing konsisten miring; imbuhan + kata asing dipisah tanda hubung; singkatan huruf awal ditulis kapital penuh dan tegak.
 5. **Format Keluaran Bersih:** Tampilkan langsung teks hasil suntingan yang siap salin ke Word/Google Docs tanpa pengantar basa-basi.

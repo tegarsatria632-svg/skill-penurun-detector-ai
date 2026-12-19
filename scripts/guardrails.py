@@ -175,7 +175,10 @@ _SPECIAL_SPACES = ("\u00a0", "\u202f", "\u2009", "\u2007", "\u2008", "\u2002", "
 _SPECIAL_DASHES = ("\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u2015", "\u2212")
 _SMART_DOUBLE_QUOTES = ("\u201c", "\u201d", "\u201e", "\u00ab", "\u00bb")
 _SMART_SINGLE_QUOTES = ("\u2018", "\u2019", "\u201a", "\u2032")
-_DECORATIVE_SYMBOLS = ("•", "▪", "▫", "►", "▸", "★", "☆", "✓", "✔", "✕", "✖", "❖", "◆", "◇", "●", "○", "■", "□")
+_DECORATIVE_SYMBOLS = ("•", "▪", "▫", "►", "▸", "★", "☆", "✓", "✔", "✕", "✖", "✗", "✘", "❖", "◆", "◇", "●", "○", "■", "□", "§", "¶", "†", "‡", "\ufe0e", "\ufe0f", "\u20e3")
+_ALLOWED_SYMBOL_OTHER = {"\u00b0"}  # Preserve scientific degree sign (e.g., 37°C, 90°).
+_DECORATIVE_ARROW_RE = re.compile(r"(?:->|=>|<-|[\u2190-\u21ff\u27f0-\u27ff\u2900-\u297f])")
+_DECORATIVE_DIVIDER_RE = re.compile(r"(?m)^\s*[-=*_~]{3,}\s*$")
 
 _MULTIPLY_BETWEEN_DIGITS_RE = re.compile(r"(\d)\s*[\u00d7×]\s*(\d)")
 _PERCENT_SPACE_RE = re.compile(r"(\d)\s+%")
@@ -580,12 +583,24 @@ def sanitize_unicode(text: str) -> tuple[str, int]:
             sanitized_count += count
             cleaned = cleaned.replace(ch, "'")
 
-    # GAP-02: Remove remaining decorative symbols (•, ▪, ►, ★, ✓, etc.).
+    # GAP-02: Remove decorative dividers, arrows, emojis, icons, and non-EYD symbols (preserving degree sign °).
+    cleaned, div_cnt = _DECORATIVE_DIVIDER_RE.subn("", cleaned)
+    cleaned, arr_cnt = _DECORATIVE_ARROW_RE.subn(" ", cleaned)
+    sanitized_count += div_cnt + arr_cnt
+
     for sym in _DECORATIVE_SYMBOLS:
         count = cleaned.count(sym)
         if count:
             sanitized_count += count
             cleaned = cleaned.replace(sym, "")
+
+    filtered_chars: list[str] = []
+    for ch in cleaned:
+        if unicodedata.category(ch) == "So" and ch not in _ALLOWED_SYMBOL_OTHER:
+            sanitized_count += 1
+            continue
+        filtered_chars.append(ch)
+    cleaned = "".join(filtered_chars)
 
     # Strip raw Markdown headings (#), bold (**), and underline (__).
     cleaned, h_cnt = _MD_HEADING_RE.subn("", cleaned)

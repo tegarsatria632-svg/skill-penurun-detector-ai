@@ -26,6 +26,15 @@ Berlaku lintas semua disiplin ilmu (Ilmu Komputer, Kedokteran, Epidemiologi, Huk
 
 ---
 
+## Hierarki Prioritas & Aktivasi Aturan (Anti-Bentrok)
+
+Agar eksekusi AI selalu tajam tanpa kebingungan saat aturan saling tarik:
+1. **Prioritas 1 (Mutlak):** Integritas fakta/data, anti-halusinasi (teks, tabel, gambar, sitasi/DOI), dan kepatuhan spesifikasi template pengguna bila dilampirkan.
+2. **Prioritas 2 (Inti, Selalu Aktif):** Langsung ke inti masalah, kontras ritme (*burstiness*), diatesis pasif/aktif objektif, S-P-O-K padat, anti-klise/repetisi, penomoran berurut, dan EYD V.
+3. **Prioritas 3 (Kondisional, Aktif HANYA Jika Diminta/Dilampirkan):** Aturan template dokumen, lampiran gambar/tabel, ekspor `.docx` (`List Number`, `Heading 1-3`/TOC, `Insert Caption SEQ`, `Equation OMML`, format tabel), serta daftar pustaka lengkap + kode RIS.
+
+---
+
 ## Aturan Analisis & Penerapan Template Dokumen (Format Fisik + Aturan Isi per Bagian)
 
 Jika pengguna melampirkan template file atau pedoman penulisan:
@@ -150,17 +159,17 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * **Pemadatan paragraf bukti/metrik:** Jika satu paragraf memuat 4+ metrik/temuan sejajar, padatkan menjadi **2 sampai 3 kalimat** yang menggabungkan metrik terkait secara natural.
    * **Pemadatan paragraf penutup:** Batasi paragraf akhir/kesimpulan menjadi **maksimal 2 kalimat lugas** tanpa transisi klise (*"Secara umum,"*, *"Dengan demikian,"*) maupun frasa penutup generik (*"memberikan kontribusi yang berarti"*, *"menjadi fondasi bagi penelitian selanjutnya"*).
    * Leburkan makna evaluatif langsung ke dalam kalimat bukti utama tanpa kalimat penutup template di ujung paragraf.
-2. **Kontras Ritme Kalimat (Burstiness Tinggi):**
+2. **Kontras Ritme Kalimat (Burstiness Tinggi) & Disiplin Tanda Koma:**
    * Hindari membuat semua kalimat sepanjang 12-16 kata.
-   * Wajib sisipkan minimal 2-3 kalimat pendek yang tajam dan lugas (5 sampai 9 kata, tepat satu fakta inti).
-   * Wajib padukan dengan minimal 2-3 kalimat analitis yang panjang dan bertingkat (26 sampai 36 kata, merajut 2-3 fakta dengan konjungsi subordinatif seperti *sehingga, sementara, karena, meskipun, guna*).
+   * Wajib sisipkan minimal 2-3 kalimat pendek yang tajam dan lugas (5 sampai 9 kata, tepat satu fakta inti, 0-1 koma).
+   * Wajib padukan dengan minimal 2-3 kalimat analitis yang panjang dan bertingkat (24 sampai 34 kata, merajut 2-3 fakta padat dengan konjungsi subordinatif seperti *sehingga, sementara, karena, meskipun, guna*, dengan maksimal 1-2 koma yang wajib menurut EYD V).
+   * **Kurangi tanda baca koma berlebihan:** hindari penumpukan 3+ koma sisipan dalam kalimat pendek/sedang; pecah kalimat berkoma banyak yang bertele-tele tanpa menghilangkan variasi panjang kalimat (*burstiness*).
    * Target terukur: standar deviasi panjang kalimat (`burstiness_sd`) minimal **5.5 kata** dan *trigram overlap* terhadap input **kurang dari 30%**.
-3. **Ragam Jurnal Ilmiah Baku (TBBBI), Pertukaran Aktif-Pasif Objektif, Struktur S-P-O-K Padat, & Variasi Kata:**
-   * **Kalimat pasif dingin-objektif & pertukaran aktif-pasif:** utamakan konstruksi pasif ilmiah yang dingin, netral, dan objektif tanpa nada emosional maupun kata ganti orang pertama subjektif (*saya, kami, kita*); saat menyunting/memparafrase, balikkan diatesis kalimat secara bergantian (ubah kalimat aktif menjadi pasif dan kalimat pasif menjadi aktif objektif bersubjek fenomena/objek penelitian) agar pola kalimat tidak meniru sumber.
+3. **Ragam Jurnal Ilmiah Baku (TBBBI), Diatesis Pasif/Aktif Objektif, Struktur S-P-O-K Padat, & Variasi Kata:**
+   * **Diatesis objektif tanpa bentrok (pasif & pertukaran aktif-pasif):** jaga nada ilmiah yang dingin, netral, dan objektif tanpa emosi maupun kata ganti orang pertama subjektif (*saya, kami, kita*). **Saat menulis dari awal:** dominasikan kalimat pasif objektif (~60-70%) dipadukan aktif objektif bersubjek fenomena/objek (~30-40%). **Saat menyunting/memparafrase:** balikkan diatesis aktif menjadi pasif dan pasif menjadi aktif objektif secara bergantian dari kalimat sumber agar pola sintaksis tidak meniru sumber.
    * **Struktur S-P-O-K padat & anti-pemborosan kata:** susun kalimat dengan kerangka Subjek-Predikat-Objek-Keterangan (S-P-O-K) yang jelas, tegas, dan hemat kata per kalimat; hindari pemborosan kata, pleonasme, dan pengisi hampa.
    * **Anti-pengulangan kata dalam satu paragraf:** hindari mengulang kata umum yang sama (verba, nomina umum, adjektiva, atau konjungsi) di dalam satu paragraf yang sama; gunakan sinonim baku KBBI/tesaurus atau ubah susunan kalimat (kecuali istilah teknis kunci, variabel, dan label rujukan yang wajib konsisten).
-   * **Kurangi tanda baca koma berlebihan:** minimalkan penggunaan tanda koma di dalam satu kalimat; hindari kalimat beruntun penuh sisipan koma, gunakan koma hanya pada posisi yang wajib menurut EYD V, dan pecah kalimat berkoma banyak menjadi kalimat lugas.
-   * **Hindari penghubung klise & gunakan padanan variasi parafrase:** hindari kata *"namun"*, *"selanjutnya"*, *"oleh karena itu"*, *"dalam hal ini"*, dan *"dengan demikian"* (utamakan langsung masuk ke inti kalimat atau pakai konjungsi kausal/kontras yang menyatu seperti *sehingga, sementara, meskipun*). Jika konteks kalimat tetap membutuhkan pembuka/penghubung, gunakan variasi pengganti baku berikut (pilih yang paling ringkas dan sesuai ragam jurnal):
+   * **Hindari penghubung klise & hirarki padanan variasi parafrase:** hindari kata *"namun"*, *"selanjutnya"*, *"oleh karena itu"*, *"dalam hal ini"*, dan *"dengan demikian"*. **Prioritas 1:** buang frasa transisi/pembuka dan langsung masuk ke inti kalimat (atau leburkan dengan konjungsi *sehingga, sementara, meskipun*). **Prioritas 2 (hanya jika alur antarparagraf benar-benar putus tanpa penghubung):** pilih variasi pengganti paling ringkas dari daftar berikut:
      * *Berdasarkan hasil penelitian* -> *Dari temuan penelitian ini*
      * *Menurut pendapat* -> *Sebagaimana dijelaskan oleh*
      * *Oleh karena itu* -> *Atas dasar tersebut* (atau leburkan memakai *sehingga*)
@@ -190,7 +199,7 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * Berlaku umum untuk seluruh istilah asing/Latin non-KBBI di disiplin ilmu apa pun tanpa daftar kosakata tertutup.
    * **Bahasa asing wajib miring (*italic*):** Miringkan secara konsisten dan utuh setiap istilah asing/Latin yang belum diserap KBBI, termasuk frasa multi-kata dan kata majemuk ber-hyphen, tanpa memotong sebagian frasanya. Pisahkan imbuhan atau bentuk terikat Bahasa Indonesia yang melekat pada unsur asing dengan tanda hubung ASCII `-` dan miringkan hanya unsur asingnya.
    * **Singkatan wajib huruf kapital penuh & tegak:** Setiap singkatan yang dibentuk dari huruf awal kata (nama lembaga, organisasi, dokumen resmi, maupun istilah teknis) wajib ditulis dengan **huruf kapital penuh tanpa titik dan tetap tegak** sesuai kaidah EYD V (kecuali satuan baku SI atau notasi resmi yang ditetapkan EYD V). Tulis tegak pula untuk kata serapan yang sudah baku di KBBI serta label `Tabel`/`Gambar`.
-   * **Larangan simbol apa pun di luar tanda baca baku EYD V:** Hanya izinkan tanda baca ASCII baku EYD V (`.`, `,`, `;`, `:`, `?`, `!`, `(`, `)`, `"`, `'`, `-`, huruf `x` kecil untuk dimensi/resolusi, tanda `%` rapat tanpa spasi, serta notasi satuan/persamaan/sitasi resmi yang memang berasal dari data sumber). **Dilarang keras** memakai emoji, ikon, panah (`->`, `=>`, panah Unicode), centang/silang, garis dekoratif (`---`, `===`), ampersand (`&`) di luar format sitasi baku (tulis `dan`), tilde (`~`), tanda pisah panjang (em-dash/en-dash), simbol kali Unicode, kutip lengkung, heading `#`, bold `**`, bullet simbol, atau bintang bertumpuk.
+   * **Larangan simbol non-baku & pengecualian resmi:** **Dilarang keras** memakai emoji, ikon, panah (`->`, `=>`, panah Unicode), centang/silang, garis dekoratif (`---`, `===`), ampersand (`&`) di luar format sitasi baku (tulis `dan`), tilde (`~`), tanda pisah panjang (em-dash/en-dash), simbol kali Unicode, kutip lengkung, heading `#` pada prosa biasa, bold `**`, bullet simbol, atau bintang bertumpuk. Yang diizinkan hanyalah tanda baca ASCII baku EYD V (`.`, `,`, `;`, `:`, `?`, `!`, `(`, `)`, `"`, `'`, `-`), huruf `x` kecil untuk dimensi/resolusi, tanda `%` rapat tanpa spasi, notasi satuan/persamaan/sitasi resmi dari sumber, sintaks LaTeX (`$...$` / `$$...$$`) khusus rumus di chat/Markdown, penanda miring tunggal (`*...*`) di antarmuka teks polos, serta awalan `# `/`## `/`### ` khusus pemetaan `Heading 1-3` saat ekspor `.docx`.
 
 ### Pass 3: Deterministic Guardrails & Quality Gate
 

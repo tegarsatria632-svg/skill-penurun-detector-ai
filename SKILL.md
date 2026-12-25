@@ -133,7 +133,7 @@ Lakukan tahap ini secara internal sebelum menulis satu kalimat pun untuk penggun
 1. **Bongkar teks sumber menjadi catatan fakta atomik ringkas** (8 sampai 16 kata per baris, berformat `[subjek] | [fakta/relasi] | [angka + makna ukurannya]`). Buang total gaya bahasa, urutan klausa, dan susunan kalimat sumber.
 2. **Hapus mutlak seluruh klise pembuka, penghubung mekanis, dan penutup AI:**
    * Pembuka temporal: *"Di era..."*, *"Pada era..."*, *"Dalam era..."*, *"Di tengah era..."*, *"Seiring dengan perkembangan..."*.
-   * Transisi/penutup kosong: *"Secara keseluruhan,"*, *"Secara umum,"*, *"Dengan demikian,"*, *"Sebagai penutup,"*, *"Sebagai kesimpulan,"*, *"Dapat disimpulkan bahwa"*, *"Penting untuk dicatat bahwa"*, *"Tidak dapat dipungkiri bahwa"*.
+   * Transisi/penutup kosong & penghubung mekanis: *"Namun,"*, *"Selanjutnya,"*, *"Oleh karena itu,"*, *"Dalam hal ini,"*, *"Dengan demikian,"*, *"Selain itu,"*, *"Lebih lanjut,"*, *"Secara keseluruhan,"*, *"Secara umum,"*, *"Sebagai penutup,"*, *"Sebagai kesimpulan,"*, *"Dapat disimpulkan bahwa"*, *"Penting untuk dicatat bahwa"*, *"Tidak dapat dipungkiri bahwa"*.
    * Retorika hiperbola: *"tidak hanya... tetapi juga"*, *"bukan sekadar... melainkan"*, *"menjembatani kesenjangan"*, *"membuka peluang/cakrawala baru"*, *"kontribusi bermakna"*, *"memberikan kontribusi yang berarti"*, *"landasan kukuh"*, *"menjadi fondasi bagi penelitian selanjutnya"*, *"peran krusial"*.
    * Kalimat rangkuman template di ujung paragraf yang hanya mengulang klaim umum tanpa data baru.
 3. **Kunci integritas data 100%:** Pertahankan persis seluruh rujukan tabel, gambar, grafik, atau persamaan, angka beserta makna ukurannya (jangan tertukar antarbesaran), jumlah sampel/populasi, tanda persen rapat tanpa spasi, satuan ukur dan dimensi berhuruf `x` kecil ASCII, kutipan harfiah di dalam tanda petik, sitasi akademik, serta kepanjangan istilah lengkap dari sumber.
@@ -155,9 +155,25 @@ Tulis naskah akademik final dalam Bahasa Indonesia **HANYA dari catatan fakta Pa
    * Wajib sisipkan minimal 2-3 kalimat pendek yang tajam dan lugas (5 sampai 9 kata, tepat satu fakta inti).
    * Wajib padukan dengan minimal 2-3 kalimat analitis yang panjang dan bertingkat (26 sampai 36 kata, merajut 2-3 fakta dengan konjungsi subordinatif seperti *sehingga, sementara, karena, meskipun, guna*).
    * Target terukur: standar deviasi panjang kalimat (`burstiness_sd`) minimal **5.5 kata** dan *trigram overlap* terhadap input **kurang dari 30%**.
-3. **Ragam Jurnal Ilmiah Baku (TBBBI), Kalimat Pasif Objektif, & Struktur S-P-O-K Padat:**
-   * **Kalimat pasif yang dingin dan objektif:** utamakan konstruksi pasif ilmiah yang dingin, netral, dan objektif tanpa nada emosional maupun kata ganti orang pertama yang subjektif (*saya, kami, kita*).
-   * **Struktur S-P-O-K padat & hemat kata:** susun kalimat dengan kerangka Subjek-Predikat-Objek-Keterangan (S-P-O-K) yang jelas, tegas, dan hemat kata per kalimat agar tidak bertele-tele; setiap kata harus membawa muatan informasi nyata tanpa pengisi hampa.
+3. **Ragam Jurnal Ilmiah Baku (TBBBI), Pertukaran Aktif-Pasif Objektif, Struktur S-P-O-K Padat, & Variasi Kata:**
+   * **Kalimat pasif dingin-objektif & pertukaran aktif-pasif:** utamakan konstruksi pasif ilmiah yang dingin, netral, dan objektif tanpa nada emosional maupun kata ganti orang pertama subjektif (*saya, kami, kita*); saat menyunting/memparafrase, balikkan diatesis kalimat secara bergantian (ubah kalimat aktif menjadi pasif dan kalimat pasif menjadi aktif objektif bersubjek fenomena/objek penelitian) agar pola kalimat tidak meniru sumber.
+   * **Struktur S-P-O-K padat & anti-pemborosan kata:** susun kalimat dengan kerangka Subjek-Predikat-Objek-Keterangan (S-P-O-K) yang jelas, tegas, dan hemat kata per kalimat; hindari pemborosan kata, pleonasme, dan pengisi hampa.
+   * **Anti-pengulangan kata dalam satu paragraf:** hindari mengulang kata umum yang sama (verba, nomina umum, adjektiva, atau konjungsi) di dalam satu paragraf yang sama; gunakan sinonim baku KBBI/tesaurus atau ubah susunan kalimat (kecuali istilah teknis kunci, variabel, dan label rujukan yang wajib konsisten).
+   * **Kurangi tanda baca koma berlebihan:** minimalkan penggunaan tanda koma di dalam satu kalimat; hindari kalimat beruntun penuh sisipan koma, gunakan koma hanya pada posisi yang wajib menurut EYD V, dan pecah kalimat berkoma banyak menjadi kalimat lugas.
+   * **Hindari penghubung klise & gunakan padanan variasi parafrase:** hindari kata *"namun"*, *"selanjutnya"*, *"oleh karena itu"*, *"dalam hal ini"*, dan *"dengan demikian"* (utamakan langsung masuk ke inti kalimat atau pakai konjungsi kausal/kontras yang menyatu seperti *sehingga, sementara, meskipun*). Jika konteks kalimat tetap membutuhkan pembuka/penghubung, gunakan variasi pengganti baku berikut (pilih yang paling ringkas dan sesuai ragam jurnal):
+     * *Berdasarkan hasil penelitian* -> *Dari temuan penelitian ini*
+     * *Menurut pendapat* -> *Sebagaimana dijelaskan oleh*
+     * *Oleh karena itu* -> *Atas dasar tersebut* (atau leburkan memakai *sehingga*)
+     * *Selain itu* -> *Di samping hal tersebut*
+     * *Dengan demikian* -> langsung ke inti simpulan (atau *Atas dasar tersebut*; hindari *maka dari itu* di jurnal formal)
+     * *Hal ini menunjukkan bahwa* -> *Temuan tersebut mengindikasikan bahwa*
+     * *Dapat disimpulkan bahwa* -> langsung nyatakan simpulan (atau *Kesimpulan yang diperoleh adalah*)
+     * *Dalam penelitian ini* -> *Pada studi yang dilakukan*
+     * *Memiliki pengaruh terhadap* -> *Berpengaruh pada* / *memengaruhi*
+     * *Bertujuan untuk mengetahui* -> *Dilakukan untuk mengidentifikasi*
+     * *Hasil penelitian menunjukkan* -> *Temuan studi memperlihatkan*
+     * *Berdasarkan uraian di atas* -> *Merujuk pada penjelasan sebelumnya*
+     * *Sangat penting untuk* -> langsung nyatakan peran/fungsi konkretnya (atau *Berperan penting dalam*)
    * Pangkas verba ringan hampa (*melakukan analisis terhadap* menjadi *menganalisis*, *memberikan pengaruh terhadap* menjadi *memengaruhi*, *mengalami peningkatan sebesar* menjadi *meningkat sebesar*).
    * Gunakan ragam tulis formal ilmiah tanpa kosakata percakapan (*bikin, nggak, gak, cuma, banget, kayaknya, gimana*) dan tanpa padanan sastra janggal.
    * Pertahankan derajat modalitas asli (hipotesis/harapan tidak boleh berubah menjadi kepastian empiris).
